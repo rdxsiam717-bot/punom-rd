@@ -209,8 +209,8 @@ def main():
     asset_refs = []
     for f in FILES:
         asset_refs += re.findall(r'assets/(?:site\.css|images\.css|site\.js|site-config\.js|favicon\.svg)[^"]*', read(f))
-    check('every asset reference versioned v032',
-          bool(asset_refs) and all(r.endswith('?v=032') for r in asset_refs),
+    check('every asset reference versioned v033',
+          bool(asset_refs) and all(r.endswith('?v=033') for r in asset_refs),
           f'{len(asset_refs)} refs')
     brown = ['#c9930a', '#7d5c14', '#92400e', '#78350f', '#a16207', '#854d0e']
     grad_defs = ' '.join(re.findall(r'linear-gradient\([^)]*\)', css)).lower()
@@ -406,7 +406,7 @@ def main():
         '13a4bc419849a30e3841db3576282471ed48ed10c79f17e0e414baa0d85ad691']), str(hashes))
     check('theme swap hero image dark light', '[data-theme=light]{--img-hero:url(' in images_css
           and '[data-theme=dark]{--img-hero:url(' in images_css)
-    check('images css linked versioned every page', all('images.css?v=032' in read(f) for f in FILES))
+    check('images css linked versioned every page', all('images.css?v=033' in read(f) for f in FILES))
     check('light gradient scholarly amber gold',
           '#b8860b 68%,#c9a227 100%' in css)
     check('dark depth wash below hero', '[data-theme=dark] body{background:radial-gradient' in css)
@@ -470,7 +470,7 @@ def main():
     check('light filter pill warm ivory gold', '[data-theme=light] .chips{background:linear-gradient(92deg,#fffdf6,#f7ecd2)' in css)
     check('light body warm navy grey', '[data-theme=light]{--muted:#54493a;--faint:#6b5d49}' in css)
     check('small dots gold navy', '.dots i:nth-child(2){background:#101a38;box-shadow:inset 0 0 0 2px #c9a227}' in css)
-    check('asset version v032 images', all('images.css?v=032' in read(f) for f in FILES))
+    check('asset version v033 images', all('images.css?v=033' in read(f) for f in FILES))
     # v0.3.1 fix cycle 11
     check('version pill small centred no stretch', '.foot-version{display:inline-flex;align-items:center;justify-content:center;height:auto;min-height:0;align-self:center;padding:2px 10px;line-height:1.4' in css and '.foot-base{align-items:center}' in css)
     check('light subpage ivory wash layer', '[data-theme=light] .page-visual.pv-photo::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:rgba(247,242,231,.28)' in css)
@@ -493,6 +493,10 @@ def main():
     check('all gradient words use grad classes', all(('grad-text' in read(f)) for f in FILES))
     check('footer brand focus note every page', all('foot-brand-focus' in read(f) for f in FILES))
     check('cta saturation deepened', '.btn-grad{background-image:linear-gradient(92deg,#6d28d9 0,#1d4ed8 52%,#0891b2 100%)' in final)
+    check('footer tap targets 44', '.foot-grid a,.foot-base a{min-height:44px}' in css and '.foot-principles a{display:inline-flex;align-items:center;min-height:44px' in css)
+    check('footer phone stack clean', '@media (max-width:640px){.foot-grid{grid-template-columns:1fr;gap:28px}' in css)
+    check('footer small phone network one column', '@media (max-width:380px){ul.network{grid-template-columns:1fr}' in css)
+    check('baseurl renamed host', 'https://hriduan-workspace.github.io/punom-rd' in read('assets/site-config.js') and 'rdxsiam717-bot.github.io' not in read('index.html'))
     # Domain switch proof on a temp copy
     with tempfile.TemporaryDirectory() as tmp:
         copy_root = os.path.join(tmp, 'site')

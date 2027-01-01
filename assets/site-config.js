@@ -4,6 +4,6 @@
 // Then run: python3 tools/apply_base_url.py
 // Then push the snapshot. Runtime pages also read this value on every load.
 window.PUNOM_CONFIG = {
-  baseUrl: "https://rdxsiam717-bot.github.io/punom-rd",
+  baseUrl: "https://hriduan-workspace.github.io/punom-rd",
   siteName: "Punom Research And Development Ventures"
 };

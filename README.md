@@ -5,7 +5,7 @@ Cinematic Scholar concept after Hriduan judged the v0.1.0 live site a mismatch.
 Push plus GitHub Pages verification for this rebuild update were authorised in the
 rebuild dispatch. Custom domain connection stays skipped until Hriduan is ready.
 
-Live address today: https://rdxsiam717-bot.github.io/punom-rd/
+Live address today: https://hriduan-workspace.github.io/punom-rd/
 
 ## Locked design
 
@@ -27,7 +27,7 @@ works today with a future root domain tomorrow.
 
 ## Asset versioning plus self-sufficient SVG
 
-Every asset reference carries a version query. Current release uses v032 on the
+Every asset reference carries a version query. Current release uses v033 on the
 stylesheet, both scripts plus the favicon. Bump the version on every release so a
 returning visitor never pairs new HTML with stale cached CSS. Every inline SVG is
 self-sufficient: width plus height plus fill plus stroke attributes live in the
@@ -48,7 +48,7 @@ stays honestly empty. No invented ratings, clients, statistics, prices or dates.
 ## One central base URL
 
 Single source of truth: `assets/site-config.js`, key `baseUrl`.
-Current value: `https://rdxsiam717-bot.github.io/punom-rd`
+Current value: `https://hriduan-workspace.github.io/punom-rd`
 
 Two layers read that one value:
 

@@ -822,3 +822,15 @@ ul.network b{font-size:12.5px}
 .foot-brand-focus b{display:block;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:4px}
 /* CTA saturation deepened violet to cyan */
 .btn-grad{background-image:linear-gradient(92deg,#6d28d9 0,#1d4ed8 52%,#0891b2 100%);color:#fff;box-shadow:0 12px 30px rgba(76,29,149,.42)}
+
+/* v0.3.2 footer width audit: phone to TV, dark plus light.
+   Tap targets 44px minimum, clean stacking, no cut-off or h-scroll. */
+.foot-grid>div{min-width:0}
+.foot-grid a,.foot-base a{min-height:44px}
+.foot-principles a{display:inline-flex;align-items:center;min-height:44px;padding:4px 2px}
+ul.network li{min-width:0;overflow-wrap:break-word}
+.foot-note,.foot-brand-focus{overflow-wrap:break-word}
+@media (max-width:1020px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.foot-grid{grid-template-columns:1fr;gap:28px}ul.network{grid-template-columns:1fr 1fr}.foot-base{flex-direction:column;align-items:flex-start;gap:10px}footer.site{padding:40px 0 32px}}
+@media (max-width:380px){ul.network{grid-template-columns:1fr}.foot-grid a{font-size:15px}}
+@media (min-width:2000px){.foot-grid{gap:44px}}

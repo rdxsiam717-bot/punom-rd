@@ -9,8 +9,11 @@ layer uses background-image only with clip after image, transparent text fill,
 inline-block plus descender room for every gradient word in both themes.
 Tests assert clip order plus no background shorthand in the final layer.
 Footer brand column gains a focus note. Primary CTA saturation deepens.
-Assets bump to v032. Footer label reads v0.3.2. Push authorised with Hriduan
-present. Custom domain stays skipped. Central baseUrl stays.
+Assets bump to v033. Footer label reads v0.3.2. Push authorised with Hriduan
+present. Custom domain stays skipped. GitHub username renamed to
+hriduan-workspace, verified live: new Pages host serves 200, old host 404.
+Central baseUrl updated to the new host through the one config switch.
+Footer width audit phone to TV: 44px tap targets, clean phone stacking.
 
 ## v0.3.1 fix cycle 11 — 2 January 2027
 
@@ -38,7 +41,10 @@ unauthorised.
 Hard reload recheck rated dark 8.5 of 10 plus light 8 of 10. Cache caused
 the low light score in pass 10. Asset version bumps to v030. Footer bottom
 bar carries a small v0.3.0 label for verification. Push authorised with
-Hriduan present. Custom domain stays skipped. Central baseUrl stays.
+Hriduan present. Custom domain stays skipped. GitHub username renamed to
+hriduan-workspace, verified live: new Pages host serves 200, old host 404.
+Central baseUrl updated to the new host through the one config switch.
+Footer width audit phone to TV: 44px tap targets, clean phone stacking.
 Drive upload stays unauthorised.
 
 - Prove gradient runs violet to gold with gold from 55 percent in both

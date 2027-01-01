@@ -7,7 +7,7 @@ Result: 1561 passed with 0 failed. Site weight 1,358,112 bytes.
 Fix cycle 12 asserted: gradient final layer clip order after background-image,
 no background shorthand in final layer, transparent fill, inline-block with
 descender room, Prove dark plus light clip, footer brand focus note, deeper
-CTA, assets v032 plus v0.3.2 label. Fix cycle 11 asserted: version pill inline flex centred with height auto,
+CTA, assets v033 plus v0.3.2 label. Fix cycle 11 asserted: version pill inline flex centred with height auto,
 light subpage ivory wash overlay plus softening filter, Prove antique
 gold both themes, footer gaps plus microcopy floor, warm taupe hero copy,
 uniform light card tint with Robotics border only stronger, assets v031
