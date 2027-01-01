@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Local checkpoint: relative locations only so the file works at a domain root plus under a project subpath. Replace with the approved absolute domain before launch. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>./</loc></url>
-  <url><loc>research/</loc></url>
-  <url><loc>ventures/</loc></url>
-  <url><loc>publications/</loc></url>
-  <url><loc>about/</loc></url>
-  <url><loc>contact/</loc></url>
+<url><loc>https://rdxsiam717-bot.github.io/punom-rd/</loc></url>
+<url><loc>https://rdxsiam717-bot.github.io/punom-rd/research/</loc></url>
+<url><loc>https://rdxsiam717-bot.github.io/punom-rd/labs/</loc></url>
+<url><loc>https://rdxsiam717-bot.github.io/punom-rd/ventures/</loc></url>
+<url><loc>https://rdxsiam717-bot.github.io/punom-rd/prototypes/</loc></url>
+<url><loc>https://rdxsiam717-bot.github.io/punom-rd/publications/</loc></url>
+<url><loc>https://rdxsiam717-bot.github.io/punom-rd/careers/</loc></url>
+<url><loc>https://rdxsiam717-bot.github.io/punom-rd/about/</loc></url>
+<url><loc>https://rdxsiam717-bot.github.io/punom-rd/contact/</loc></url>
 </urlset>

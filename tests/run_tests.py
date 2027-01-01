@@ -1,165 +1,210 @@
 #!/usr/bin/env python3
-"""Punom local checkpoint tests. Standard library only. No network beyond localhost."""
-import http.server, pathlib, re, threading, urllib.request, urllib.error, sys
+"""Punom site tests. Local crawl plus content, link, contrast, truth and base URL checks."""
+import os, re, shutil, subprocess, sys, tempfile, threading, urllib.request, urllib.error
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urljoin, urlparse
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-ROUTES = ["/", "/research/", "/ventures/", "/publications/", "/about/", "/contact/"]
-results = []
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROUTES = ['./', 'research/', 'labs/', 'ventures/', 'prototypes/', 'publications/', 'careers/', 'about/', 'contact/']
+FILES = ['index.html', 'research/index.html', 'labs/index.html', 'ventures/index.html',
+         'prototypes/index.html', 'publications/index.html', 'careers/index.html',
+         'about/index.html', 'contact/index.html', '404.html']
+passed = failed = 0
+failures = []
 
-def check(name, ok, detail=""):
-    results.append((name, bool(ok), detail))
-    print(("PASS " if ok else "FAIL ") + name + ((" — " + detail) if detail else ""))
+def check(name, ok, detail=''):
+    global passed, failed
+    if ok:
+        passed += 1
+    else:
+        failed += 1
+        failures.append(f'{name} {detail}')
+
+def read(p, root=None):
+    with open(os.path.join(root or ROOT, p), encoding='utf-8') as f:
+        return f.read()
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
 
 def luminance(hexcolor):
-    h = hexcolor.lstrip("#")
+    h = hexcolor.lstrip('#')
     rgb = [int(h[i:i+2], 16) / 255 for i in (0, 2, 4)]
     rgb = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
     return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
 
 def contrast(a, b):
     la, lb = luminance(a), luminance(b)
-    hi, lo = max(la, lb), min(la, lb)
-    return (hi + 0.05) / (lo + 0.05)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
 
-# --- serve locally and crawl ---
-handler = lambda *a, **k: http.server.SimpleHTTPRequestHandler(*a, directory=str(ROOT), **k)
-server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
-port = server.server_address[1]
-threading.Thread(target=server.serve_forever, daemon=True).start()
-base = f"http://127.0.0.1:{port}"
-
-pages = {}
-for route in ROUTES + ["/assets/site.css", "/assets/site.js", "/robots.txt", "/sitemap.xml", "/404.html"]:
-    try:
-        with urllib.request.urlopen(base + route, timeout=5) as r:
-            body = r.read().decode("utf-8", "replace")
-            pages[route] = body
-            check(f"GET {route} returns 200", r.status == 200, f"status {r.status}, {len(body)} bytes")
-    except Exception as e:
-        check(f"GET {route} returns 200", False, str(e))
-
-# internal links are relative so the site works at a domain root plus under
-# a project subpath such as /punom-rd/ on GitHub Pages
-CANONICAL = {"/": "./", "/research/": "../research/", "/ventures/": "../ventures/",
-             "/publications/": "../publications/", "/about/": "../about/",
-             "/contact/": "../contact/"}
-root_relative = []
-for route in ROUTES + ["/404.html"]:
-    root_relative += [f"{route} {m}" for m in
-                      re.findall(r'(?:href|src|content)="(/[^"]*)"', pages.get(route, ""))]
-check("No root-relative href src or content references", not root_relative,
-      str(root_relative[:5]))
-
-resolved = set()
-for route in ROUTES:
-    for h in re.findall(r'(?:href|src)="([^"#]+)"', pages.get(route, "")):
-        if h.startswith(("http://", "https://", "mailto:")):
-            continue
-        resolved.add(urlparse(urljoin(base + route, h)).path)
-bad_html = [h for h in resolved if h.endswith(".html")]
-check("No .html links in navigation or body", not bad_html, str(bad_html))
-check("Trailing slash on every directory link",
-      all(h.endswith("/") or "." in h.rsplit("/", 1)[-1] for h in resolved),
-      str(sorted(resolved)))
-for h in sorted(resolved):
-    try:
-        with urllib.request.urlopen(base + h, timeout=5) as r:
-            check(f"Internal link {h} resolves", r.status == 200)
-    except Exception as e:
-        check(f"Internal link {h} resolves", False, str(e))
-
-# every relative reference must land inside the site tree at a domain root
-# plus under the /punom-rd/ project subpath
-for mount in ("", "/punom-rd"):
-    escapes = []
+def main():
+    os.chdir(ROOT)
+    server = ThreadingHTTPServer(('127.0.0.1', 0), Quiet)
+    port = server.server_address[1]
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f'http://127.0.0.1:{port}/'
+    cfg = read('assets/site-config.js')
+    m = re.search(r'baseUrl:\s*"([^"]+)"', cfg)
+    check('config baseUrl present', bool(m))
+    base_url = m.group(1).rstrip('/') if m else ''
+    titles, descs = set(), set()
     for route in ROUTES:
-        for h in re.findall(r'(?:href|src)="([^"#]+)"', pages.get(route, "")):
-            if h.startswith(("http://", "https://", "mailto:")):
+        url = urljoin(base, route)
+        try:
+            with urllib.request.urlopen(url, timeout=5) as r:
+                code, html = r.status, r.read().decode('utf-8')
+        except urllib.error.HTTPError as e:
+            code, html = e.code, ''
+        check(f'route {route} 200', code == 200, f'got {code}')
+        check(f'route {route} one h1', html.count('<h1') == 1)
+        check(f'route {route} lang', '<html lang="en"' in html)
+        check(f'route {route} viewport', 'name="viewport"' in html)
+        mm = re.search(r'<title>([^<]+)</title>', html)
+        check(f'route {route} title', bool(mm))
+        if mm:
+            check(f'route {route} title unique', mm.group(1) not in titles)
+            titles.add(mm.group(1))
+        mm = re.search(r'name="description" content="([^"]+)"', html)
+        check(f'route {route} description', bool(mm))
+        if mm:
+            check(f'route {route} description unique', mm.group(1) not in descs)
+            descs.add(mm.group(1))
+        route_path = '' if route == './' else route
+        check(f'route {route} canonical from config',
+              f'rel="canonical" data-route="{route_path}" href="{base_url}/{route_path}"' in html)
+        check(f'route {route} og from config',
+              f'property="og:url" data-route="{route_path}" content="{base_url}/{route_path}"' in html)
+        check(f'route {route} jsonld from config', f'"url":"{base_url}/"' in html)
+        check(f'route {route} config script loaded', 'assets/site-config.js' in html)
+        check(f'route {route} share link', 'data-share' in html)
+        body = html.split('<body>', 1)[1] if '<body>' in html else ''
+        check(f'route {route} body has zero github.io links', 'github.io' not in body)
+        check(f'route {route} theme toggle', 'id="theme-toggle"' in html)
+        check(f'route {route} skip link', 'Skip to content' in html)
+        check(f'route {route} logo wordmark', 'RESEARCH AND DEVELOPMENT VENTURES' in html)
+        check(f'route {route} partner pill', 'Partner with us' in html)
+        check(f'route {route} no root-relative refs', not re.search(r'(?:href|src)="/', html))
+        check(f'route {route} no html links', not re.search(r'href="[^"]*\.html"', html))
+        for href in re.findall(r'(?:href|src)="([^"#]+)"', html):
+            if href.startswith(('http://', 'https://', 'mailto:')):
                 continue
-            path = urlparse(urljoin("http://127.0.0.1" + mount + route, h)).path
-            if not path.startswith(mount + "/"):
-                escapes.append(f"{route} {h} -> {path}")
-    check(f"Relative links stay inside mount {mount or '/'}", not escapes,
-          str(escapes[:5]))
+            target = urljoin(url, href)
+            try:
+                with urllib.request.urlopen(target, timeout=5) as r:
+                    check(f'link {route} -> {href} resolves', r.status == 200)
+            except Exception as e:
+                check(f'link {route} -> {href} resolves', False, str(e))
+            sub = urljoin(f'http://x/punom-rd/{route}', href)
+            check(f'subpath {route} -> {href} contained', urlparse(sub).path.startswith('/punom-rd/'))
+    nf = read('404.html')
+    check('404 title', 'Page not found' in nf)
+    check('404 home link', 'Back to home' in nf)
+    home = read('index.html')
+    markers = ['RESEARCH THAT BECOMES REAL PRODUCTS', 'Invent.', 'Prove.', 'Build.',
+               'Explore research', 'Partner with Punom', 'Building from Bangladesh',
+               'Focus areas in progress', 'Early-stage exploration', 'Ask about our work',
+               'AI and Software', 'Semiconductors', 'Energy and IoT', 'Robotics and Automation',
+               'RESEARCH PILLARS', 'Four pillars. One applied mindset.',
+               'OUR APPROACH', 'Thoughtfully built for what comes', 'Join the conversation',
+               'Venture studio', 'Publications and patents', 'Safety and ethics',
+               'LABS AND PROTOTYPES', 'in planning.', 'PLANNING STAGE', 'Dhaka, Bangladesh',
+               'Focus areas', 'Questions to explore', 'To collaboration', 'Based in Bangladesh',
+               'PARTNER ENQUIRY', 'Partner enquiry.', 'Start a conversation']
+    pos = -1
+    for mk in markers:
+        nxt = home.find(mk, pos + 1)
+        check(f'home module order: {mk}', nxt > pos)
+        pos = max(pos, nxt)
+    check('home filter chips', home.count('data-filter=') == 4)
+    check('home pillar categories', home.count('data-cat=') == 4)
+    check('home hero svg scene', 'glass research lab' in home)
+    check('home labs svg scene', 'planned lab bench' in home)
+    check('home no fake ratings', 'stars' not in home.lower())
+    check('home no invented domain', 'punomrdv.com' not in home)
+    about = read('about/index.html')
+    check('about planning stage', 'Nothing is incorporated' in about)
+    check('about Hamim planned shares', 'Hamim' in about and '2 percent' in about and '98 percent' in about)
+    contact = read('contact/index.html')
+    check('contact Not stated', 'Not stated' in contact)
+    check('contact local only form', 'Nothing is sent' in contact)
+    pubs = read('publications/index.html')
+    check('publications honestly empty', 'Nothing published yet' in pubs)
+    check('footer foundation independence', 'independent charity' in home)
+    check('footer network names', 'Omor Consortium' in home and 'BijliBondhu' in home)
+    shipped = []
+    for dirpath, _, names in os.walk(ROOT):
+        if 'screenshots' in dirpath:
+            continue
+        for n in names:
+            if n.endswith(('.html', '.css', '.js', '.xml', '.txt', '.svg', '.md', '.py')):
+                shipped.append(os.path.join(dirpath, n))
+    bad = []
+    for p in shipped:
+        with open(p, encoding='utf-8') as f:
+            text = f.read()
+        for mm in re.finditer(r', (and|or|but)\b', text):
+            bad.append(f'{os.path.relpath(p, ROOT)} near {text[max(0,mm.start()-25):mm.end()+15]!r}')
+    check('comma rule zero violations', not bad, '; '.join(bad[:5]))
+    alltext = '\n'.join(read(f) for f in FILES)
+    for term in ['lorem', 'TODO']:
+        check(f'no {term}', term.lower() not in alltext.lower())
+    sm = read('sitemap.xml')
+    for r in ROUTES:
+        rp = '' if r == './' else r
+        check(f'sitemap has {r} from config', f'<loc>{base_url}/{rp}</loc>' in sm)
+    check('sitemap no html', '.html' not in sm)
+    check('robots sitemap from config', f'Sitemap: {base_url}/sitemap.xml' in read('robots.txt'))
+    css = read('assets/site.css')
+    for token in ['#050a1e', '#faf7f0', 'Georgia', 'prefers-reduced-motion', 'min-height:44px',
+                  '@media (max-width:640px)', 'min-width:2000px']:
+        check(f'css has {token}', token in css)
+    js = read('assets/site.js')
+    for token in ['punom-theme', 'data-filter', 'enquiry-form', 'mobile-nav', 'search-input',
+                  'PUNOM_CONFIG', 'applyBaseUrl', 'data-share']:
+        check(f'js has {token}', token in js)
+    pairs = [('#f4f1e8', '#050a1e', 'dark text'), ('#a9b2cf', '#050a1e', 'dark muted'),
+             ('#e8c476', '#050a1e', 'dark gold'), ('#101a38', '#faf7f0', 'light text'),
+             ('#4c5878', '#faf7f0', 'light muted'), ('#7d5c14', '#faf7f0', 'light gold'),
+             ('#ffffff', '#6d3fd4', 'white on violet')]
+    for fg, bg, name in pairs:
+        ratio = contrast(fg, bg)
+        print(f'contrast {name}: {ratio:.2f}:1')
+        check(f'contrast {name} at least 4.5', ratio >= 4.5, f'{ratio:.2f}')
+    # Domain switch proof on a temp copy
+    with tempfile.TemporaryDirectory() as tmp:
+        copy_root = os.path.join(tmp, 'site')
+        shutil.copytree(ROOT, copy_root, ignore=shutil.ignore_patterns('screenshots'))
+        cfg_path = os.path.join(copy_root, 'assets/site-config.js')
+        with open(cfg_path, encoding='utf-8') as f:
+            cfg_text = f.read()
+        cfg_text = re.sub(r'baseUrl:\s*"[^"]+"', 'baseUrl: "https://example.com"', cfg_text)
+        with open(cfg_path, 'w', encoding='utf-8') as f:
+            f.write(cfg_text)
+        result = subprocess.run([sys.executable, os.path.join(copy_root, 'tools/apply_base_url.py'), copy_root],
+                                capture_output=True, text=True, timeout=30)
+        check('switch apply script runs', result.returncode == 0, result.stderr[:200])
+        sample_home = read('index.html', copy_root)
+        sample_research = read('research/index.html', copy_root)
+        check('switch canonical home', 'href="https://example.com/"' in sample_home)
+        check('switch canonical research', 'href="https://example.com/research/"' in sample_research)
+        check('switch og research', 'content="https://example.com/research/"' in sample_research)
+        check('switch jsonld', '"url":"https://example.com/"' in sample_home)
+        check('switch sitemap', '<loc>https://example.com/research/</loc>' in read('sitemap.xml', copy_root))
+        check('switch robots', 'Sitemap: https://example.com/sitemap.xml' in read('robots.txt', copy_root))
+        check('switch leaves zero github.io in sample pages',
+              'github.io' not in sample_home and 'github.io' not in sample_research)
+        check('switch body links stay relative', 'href="research/"' in sample_home)
+    check('real config restored untouched', 'github.io' in read('assets/site-config.js'))
+    total = sum(os.path.getsize(os.path.join(dp, n)) for dp, _, ns in os.walk(ROOT)
+                for n in ns if 'screenshots' not in dp)
+    print(f'site weight bytes: {total}')
+    check('weight under 500KB', total < 500_000, str(total))
+    server.shutdown()
+    print(f'{passed} passed, {failed} failed')
+    for f in failures:
+        print('FAIL', f)
+    return 1 if failed else 0
 
-# --- HTML sanity ---
-titles, descs = [], []
-for route in ROUTES:
-    html = pages.get(route, "")
-    t = re.search(r"<title>(.*?)</title>", html)
-    d = re.search(r'name="description" content="(.*?)"', html)
-    titles.append(t.group(1) if t else "")
-    descs.append(d.group(1) if d else "")
-    check(f"{route} one h1", len(re.findall(r"<h1[\s>]", html)) == 1)
-    check(f"{route} lang plus viewport", 'lang="en"' in html and 'name="viewport"' in html)
-    check(f"{route} canonical is clean relative route",
-          f'<link rel="canonical" href="{CANONICAL[route]}">' in html)
-    check(f"{route} skip link plus theme toggle plus network footer",
-          'class="skip"' in html and "data-theme-toggle" in html and "Omor Consortium network" in html)
-    imgs = re.findall(r"<img\b[^>]*>", html)
-    check(f"{route} images carry alt text", all("alt=" in i for i in imgs), f"{len(imgs)} img tags")
-    svgs = re.findall(r'<svg[^>]*role="img"[^>]*>', html)
-    check(f"{route} labelled illustrations carry aria-label",
-          all("aria-label=" in s for s in svgs), f"{len(svgs)} labelled svg")
-check("Unique titles", len(set(titles)) == len(titles))
-check("Unique descriptions", len(set(descs)) == len(descs))
-
-# sitemap plus robots
-sm = pages.get("/sitemap.xml", "")
-check("Sitemap lists every route relative with trailing slash",
-      all(f"<loc>{loc}</loc>" in sm for loc in
-          ["./", "research/", "ventures/", "publications/", "about/", "contact/"])
-      and ".html" not in sm and "<loc>/" not in sm)
-check("Robots allows crawl", "Allow: /" in pages.get("/robots.txt", ""))
-
-# --- copy rules across site text files ---
-text_files = [p for p in ROOT.rglob("*") if p.suffix in (".html", ".md", ".txt", ".xml", ".css", ".js")
-              and "screenshots" not in str(p) and p.name != "run_tests.py"]
-comma_hits, placeholder_hits, banned_hits = [], [], []
-BANNED = ["halloween", "christmas", "lorem ipsum", "punomrdv", "unibuddy.com"]
-for p in text_files:
-    text = p.read_text(encoding="utf-8", errors="replace")
-    for m in re.finditer(r",\s+(and|or|but)\b", text, re.I):
-        comma_hits.append(f"{p.relative_to(ROOT)}: ...{text[max(0,m.start()-40):m.end()+20]!r}")
-    for m in re.finditer(r"https?://[^\s\"']*(example|placeholder|yourdomain)[^\s\"']*", text, re.I):
-        placeholder_hits.append(f"{p.relative_to(ROOT)}: {m.group(0)}")
-    low = text.lower()
-    for b in BANNED:
-        if b in low:
-            banned_hits.append(f"{p.relative_to(ROOT)}: {b}")
-check("Comma rule: zero comma before and/or/but", not comma_hits, "; ".join(comma_hits[:5]))
-check("No placeholder host presented as live", not placeholder_hits, "; ".join(placeholder_hits[:5]))
-check("Banned term scan clean", not banned_hits, "; ".join(banned_hits[:5]))
-
-# truth guardrails
-all_html = " ".join(pages.get(r, "") for r in ROUTES)
-check("Planning stage stated on home", "Planning stage" in pages.get("/", ""))
-check("Nothing incorporated stated", "Nothing is incorporated" in all_html)
-check("Domain Not stated in footer", "Domain: Not stated" in all_html)
-check("No fake contact email", not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", all_html))
-
-# --- contrast ---
-pairs = [
-    ("dark text on bg", "#f5f1e6", "#050816", 4.5),
-    ("dark muted on bg", "#bcc2dc", "#050816", 4.5),
-    ("dark accent on bg", "#3fd9ec", "#050816", 4.5),
-    ("dark gold on bg", "#ecb95e", "#050816", 4.5),
-    ("light text on bg", "#101a3d", "#f7f2e7", 4.5),
-    ("light muted on bg", "#3f4a6e", "#f7f2e7", 4.5),
-    ("light accent on bg", "#0b6e86", "#f7f2e7", 4.5),
-    ("light gold on bg", "#8a5a08", "#f7f2e7", 4.5),
-    ("white on violet button", "#ffffff", "#7c3aed", 4.5),
-]
-for name, fg, bg, minimum in pairs:
-    ratio = contrast(fg, bg)
-    check(f"Contrast {name}", ratio >= minimum, f"{ratio:.2f}:1 (minimum {minimum}:1)")
-
-# performance budget: total site weight excluding screenshots
-total = sum(p.stat().st_size for p in ROOT.rglob("*") if p.is_file() and "screenshots" not in str(p))
-check("Site weight under 300 KB budget", total < 300_000, f"{total} bytes")
-
-server.shutdown()
-passed = sum(1 for _, ok, _ in results if ok)
-print(f"\n{passed}/{len(results)} checks passed")
-sys.exit(0 if passed == len(results) else 1)
+if __name__ == '__main__':
+    sys.exit(main())

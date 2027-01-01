@@ -1,5 +1,3 @@
-# Punom Research And Development Ventures — checkpoint v0.1.0
-# Domain: Not stated. Add the absolute sitemap address after domain approval.
-# Allow: / is a crawl directive covering every path. It is not a page link.
 User-agent: *
 Allow: /
+Sitemap: https://rdxsiam717-bot.github.io/punom-rd/sitemap.xml
