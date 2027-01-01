@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.3.4 footer gap fix — 2 January 2027
+
+Hriduan reported too much footer gap in desktop view plus mobile. Desktop
+footer padding drops from 44px top with 36px bottom to 28px top with 18px
+bottom. Grid gap drops from 24px to 16px rows with 24px columns. Heading
+margin drops from 10px to 6px. Explore links plus Company links move into
+two tight columns. Duplicate planning plus focus notes stay hidden. Network
+row gap drops from 6px to 2px. Bottom bar margin drops from 28px to 16px
+with top padding from 18px to 12px. Mobile padding drops from 40px top
+with 32px bottom to 24px top with 16px bottom. Stacked gap drops from
+28px to 16px with small top dividers between columns. TV gap drops from
+44px to 18px rows with 28px columns. Tap targets stay 44px through padding
+inside links. Assets bump to v035. Footer label reads v0.3.4. Push
+authorised with Hriduan present. Custom domain stays skipped.
+
 ## v0.3.3 hi-res image upgrade — 2 January 2027
 
 Headquarter order for higher quality higher resolution images. Seven embedded
