@@ -82,7 +82,7 @@ def main():
         check(f'route {route} body has zero github.io links', 'github.io' not in body)
         check(f'route {route} theme toggle', 'id="theme-toggle"' in html)
         check(f'route {route} skip link', 'Skip to content' in html)
-        check(f'route {route} logo wordmark', 'RESEARCH AND DEVELOPMENT VENTURES' in html)
+        check(f'route {route} logo wordmark two lines', '<span>RESEARCH AND DEVELOPMENT</span><span>VENTURES</span>' in html)
         check(f'route {route} partner pill', 'Partner with us' in html)
         check(f'route {route} no root-relative refs', not re.search(r'(?:href|src)="/', html))
         check(f'route {route} no html links', not re.search(r'href="[^"]*\.html"', html))
@@ -104,8 +104,8 @@ def main():
     markers = ['RESEARCH THAT BECOMES REAL PRODUCTS', 'Invent.', 'Prove.', 'Build.',
                'Explore research', 'Partner with Punom', 'Building from Bangladesh',
                'Focus areas in progress', 'Early-stage exploration', 'Ask about our work',
-               'AI and Software', 'Semiconductors', 'Energy and IoT', 'Robotics and Automation',
                'RESEARCH PILLARS', 'Four pillars. One applied mindset.',
+               'AI and Software', 'Semiconductors', 'Energy and IoT', 'Robotics and Automation',
                'OUR APPROACH', 'Thoughtfully built for what comes', 'Join the conversation',
                'Venture studio', 'Publications and patents', 'Safety and ethics',
                'LABS AND PROTOTYPES', 'in planning.', 'PLANNING STAGE', 'Dhaka, Bangladesh',
@@ -118,7 +118,7 @@ def main():
         pos = max(pos, nxt)
     check('home filter chips', home.count('data-filter=') == 4)
     check('home pillar categories', home.count('data-cat=') == 4)
-    check('home hero svg scene', 'glass research lab' in home)
+    check('home hero svg scene', 'glass research lab' in home and 'sc-arm-g' in home)
     check('home labs svg scene', 'planned lab bench' in home)
     check('home no fake ratings', 'stars' not in home.lower())
     check('home no invented domain', 'punomrdv.com' not in home)
@@ -159,6 +159,21 @@ def main():
     for token in ['#050a1e', '#faf7f0', 'Georgia', 'prefers-reduced-motion', 'min-height:44px',
                   '@media (max-width:640px)', 'min-width:2000px']:
         check(f'css has {token}', token in css)
+
+    check('home no nav item active', 'aria-current="page"' not in home)
+    check('research nav active correct', 'aria-current="page">Research' in read('research/index.html'))
+    emoji_entities = ['&#128640;','&#128196;','&#128737;','&#128300;','&#128295;','&#128214;',
+                      '&#129309;','&#127891;','&#9889;','&#9881;','&#128205;','&#8981;','&#9728;','&#9776;']
+    check('zero emoji or stock glyph entities', not any(e in alltext for e in emoji_entities))
+    check('line icon set present every page', all(read(f).count('class="ic') >= 11 for f in FILES))
+    check('subpage hero visuals present', all('page-visual' in read(f) for f in FILES[1:9]))
+    check('closing emphasis varies', all(f'close-{n}' in read(f'{n}/index.html') for n in
+          ['research','labs','ventures','prototypes','publications','careers','about','contact']))
+    check('network footer compact list', '<ul class="network">' in home and home.count('<li><b>') >= 13)
+    check('stats label clean', 'Stage &mdash; planning' not in alltext)
+    for token in ['backdrop-filter:blur(18px)','scroll-margin-top:96px','ul.network','page-hero-grid',
+                   '#0891b2,#7c3aed 52%,#c9930a','.float-card{width:min(248px']:
+        check(f'css fix token {token}', token in css)
     js = read('assets/site.js')
     for token in ['punom-theme', 'data-filter', 'enquiry-form', 'mobile-nav', 'search-input',
                   'PUNOM_CONFIG', 'applyBaseUrl', 'data-share']:

@@ -1,6 +1,6 @@
 # Punom Research And Development Ventures website
 
-Version v0.2.0 rebuild. Rebuilt from scratch on 1 January 2027 to match the approved
+Version v0.2.1 visual fix cycle on the v0.2.0 rebuild. Rebuilt from scratch on 1 January 2027 to match the approved
 Cinematic Scholar concept after Hriduan judged the v0.1.0 live site a mismatch.
 Push plus GitHub Pages verification for this rebuild update were authorised in the
 rebuild dispatch. Custom domain connection stays skipped until Hriduan is ready.

@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.2.1 visual fix cycle — 1 January 2027
+
+Real-browser visual pass rated the v0.2.0 live site 6.5 of 10 dark plus 6 of 10
+light at 1920px. This fix update was authorised for push plus Pages verification
+only. Custom domain stays skipped.
+
+- Hero scene redesigned richer plus denser: layered glass lab volumes with
+  reflections, detailed tilted chip with gold traces plus glow, robotic arm in
+  front-left clear of the cards, constellation network, city depth layers plus
+  reflective floor. Light scene saturation raised so it reads cinematic on
+  pearl ivory with no near-white windows plus no stark chip wedge.
+- Labs bench scene enriched with detailed monitors, equipment plus front arm.
+- Floating cards are now narrower translucent glass with backdrop blur plus
+  inner highlight. Scene subject stays visible.
+- Every emoji plus stock glyph replaced with one custom line-icon SVG set.
+  Same stroke width. Violet, cyan plus gold duotone throughout.
+- Module order fixed: research pillars heading plus filter chips now precede
+  the pillar cards. Dead gap removed. Section rhythm tightened.
+- Header wordmark set as two clean tracked lines. Search plus theme are proper
+  44px glass icon buttons. Home carries no active nav underline.
+- Light gradient tails fixed to cyan, violet plus true gold. No muddy rust.
+- Subpages gained per-page hero visuals plus varied closing emphasis. Network
+  footer lightened into a compact two-column list.
+- Stats labels cleaned. Sections carry scroll margin under the sticky header.
+- Tests updated for the new order plus icon system. Comma rule stays zero.
+
 ## v0.2.0 Cinematic Scholar rebuild — 1 January 2027
 
 Hriduan judged the v0.1.0 live site a mismatch with the approved design. The site

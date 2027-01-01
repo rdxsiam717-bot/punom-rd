@@ -1,7 +1,7 @@
-# Test report — Punom website v0.2.0 Cinematic Scholar rebuild
+# Test report — Punom website v0.2.1 visual fix cycle
 
 Date: 1 January 2027. Command: `python3 tests/run_tests.py`.
-Result: 1294 passed, 0 failed. Site weight 176039 bytes against a 500 KB budget.
+Result: 1308 passed, 0 failed. Site weight 293058 bytes against a 500 KB budget.
 
 ## Coverage
 
@@ -30,3 +30,14 @@ Result: 1294 passed, 0 failed. Site weight 176039 bytes against a 500 KB budget.
 Headless browser capture in the build environment refused to start in earlier
 checks. No screenshots were faked. A real browser visual pass in both themes at
 mobile, tablet, laptop, PC plus TV widths remains owed after deployment.
+
+## v0.2.1 fix cycle evidence
+
+- Module order test now proves heading plus filter precede pillar cards.
+- Zero emoji or stock glyph entities across all pages. Line icons on every page.
+- Home carries no active nav item. Subpage active states stay correct.
+- Per-page hero visuals plus varied closing emphasis verified by tests.
+- Compact two-column network footer verified by tests.
+- Contrast pairs all at least 4.5 to 1 in both themes.
+- Mobile width cannot be screenshot-verified in this VM. CSS breakpoints at
+  1180px, 1020px plus 640px are checked by tests only. Phone retest still owed.
