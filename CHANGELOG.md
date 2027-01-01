@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.3.1 fix cycle 11 — 2 January 2027
+
+Pass 11 rated dark 9.2 of 10 plus light 8.6 of 10. Asset version bumps
+to v031. Footer label reads v0.3.1. Push authorised with Hriduan present.
+Custom domain stays skipped. Central baseUrl stays. Drive upload stays
+unauthorised.
+
+- Version pill renders small plus centred with height auto, padding 2px
+  10px plus line height 1.4. The tall oval glitch came from flex stretch
+  in the footer bar.
+- Light subpage photos gain an ivory wash overlay at 28 percent opacity
+  plus brightness 1.18 plus saturation 0.7. Subjects stay readable inside
+  the gold frame.
+- Prove ends in antique gold matching the other italics in both themes.
+  The period carries the same gold.
+- Footer column gaps shrink, content tops align, Explore plus Company
+  fill stays balanced plus microcopy holds 12px minimum.
+- Light hero body copy turns warm taupe matching the sections below.
+- Light cards share one uniform warm tint. Robotics keeps only a
+  stronger border.
+
 ## v0.3.0 fix cycle 10 final polish — 2 January 2027
 
 Hard reload recheck rated dark 8.5 of 10 plus light 8 of 10. Cache caused

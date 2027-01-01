@@ -210,7 +210,7 @@ def main():
     for f in FILES:
         asset_refs += re.findall(r'assets/(?:site\.css|images\.css|site\.js|site-config\.js|favicon\.svg)[^"]*', read(f))
     check('every asset reference versioned v029',
-          bool(asset_refs) and all(r.endswith('?v=030') for r in asset_refs),
+          bool(asset_refs) and all(r.endswith('?v=031') for r in asset_refs),
           f'{len(asset_refs)} refs')
     brown = ['#c9930a', '#7d5c14', '#92400e', '#78350f', '#a16207', '#854d0e']
     grad_defs = ' '.join(re.findall(r'linear-gradient\([^)]*\)', css)).lower()
@@ -406,7 +406,7 @@ def main():
         '13a4bc419849a30e3841db3576282471ed48ed10c79f17e0e414baa0d85ad691']), str(hashes))
     check('theme swap hero image dark light', '[data-theme=light]{--img-hero:url(' in images_css
           and '[data-theme=dark]{--img-hero:url(' in images_css)
-    check('images css linked versioned every page', all('images.css?v=030' in read(f) for f in FILES))
+    check('images css linked versioned every page', all('images.css?v=031' in read(f) for f in FILES))
     check('light gradient scholarly amber gold',
           '#b8860b 68%,#c9a227 100%' in css)
     check('dark depth wash below hero', '[data-theme=dark] body{background:radial-gradient' in css)
@@ -463,14 +463,25 @@ def main():
     check('prove gradient gold from 55 light', '[data-theme=light] .grad-signature{background:linear-gradient(92deg,#6d3fd4 0,#7c3aed 30%,#d97706 55%,#b8860b 100%)' in css)
     check('footer network 12.5 readable both themes', 'ul.network{font-size:12.5px;line-height:1.6;gap:8px 18px;opacity:1;color:#c3cbe6}' in css and '[data-theme=light] ul.network{color:#3d4a70}' in css)
     check('footer principles links every page', all('foot-principles' in read(f) and 'Proof standard' in read(f) for f in FILES))
-    check('version label footer every page', all('foot-version">v0.3.0' in read(f) for f in FILES))
+    check('version label footer every page', all('foot-version">v0.3.1' in read(f) for f in FILES))
     check('light hero sky violet tint', 'rgba(224,232,250,.96) 0' in css and 'rgba(167,139,250,.34)' in css)
     check('light float cards opacity up', 'rgba(255,253,246,.92)' in css)
     check('light photos softened gold frame', 'filter:brightness(1.12) saturate(.82) contrast(.96)' in css and 'border:2px solid rgba(168,124,10,.65)' in css)
     check('light filter pill warm ivory gold', '[data-theme=light] .chips{background:linear-gradient(92deg,#fffdf6,#f7ecd2)' in css)
     check('light body warm navy grey', '[data-theme=light]{--muted:#54493a;--faint:#6b5d49}' in css)
     check('small dots gold navy', '.dots i:nth-child(2){background:#101a38;box-shadow:inset 0 0 0 2px #c9a227}' in css)
-    check('asset version v030 images', all('images.css?v=030' in read(f) for f in FILES))
+    check('asset version v031 images', all('images.css?v=031' in read(f) for f in FILES))
+    # v0.3.1 fix cycle 11
+    check('version pill small centred no stretch', '.foot-version{display:inline-flex;align-items:center;justify-content:center;height:auto;min-height:0;align-self:center;padding:2px 10px;line-height:1.4' in css and '.foot-base{align-items:center}' in css)
+    check('light subpage ivory wash layer', '[data-theme=light] .page-visual.pv-photo::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:rgba(247,242,231,.28)' in css)
+    check('light subpage softening filter', 'filter:brightness(1.18) saturate(.7) contrast(.94)' in css)
+    check('prove antique gold dark', '.grad-signature{background:linear-gradient(92deg,#8b5cf6 0,#7c3aed 28%,#c9a227 58%,#d9a420 100%)}' in css)
+    check('prove antique gold light', '[data-theme=light] .grad-signature{background:linear-gradient(92deg,#6d3fd4 0,#7c3aed 28%,#a87c0a 58%,#b8860b 100%)}' in css)
+    check('footer gaps reduced tops aligned', '.foot-grid{align-items:start;gap:24px}' in css and '.foot-grid a{min-height:36px}' in css)
+    check('footer microcopy 12px minimum', '.foot-focus,.foot-principles{margin-top:10px;font-size:12.5px' in css)
+    check('light hero warm taupe copy', '[data-theme=light] .hero .lede{color:#54493a}' in css)
+    check('light cards uniform warm tint', '[data-theme=light] .card,[data-theme=light] .pillar,[data-theme=light] .pillar.hot{background:linear-gradient(160deg,#fffdf6,#f7ecd2)}' in css)
+    check('robotics border only stronger', '[data-theme=light] .pillar.hot{border:1.5px solid rgba(168,124,10,.62)}' in css)
     # Domain switch proof on a temp copy
     with tempfile.TemporaryDirectory() as tmp:
         copy_root = os.path.join(tmp, 'site')

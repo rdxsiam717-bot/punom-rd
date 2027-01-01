@@ -1,8 +1,15 @@
-# Test report — Punom website v0.3.0 fix cycle 10 final polish
+# Test report — Punom website v0.3.1 fix cycle 11
 
 Date: 2 January 2027. Command: `python3 tests/run_tests.py`.
 Result recorded after the final run below in the release report. Site weight
 stays under the 500 KB budget.
+
+
+Fix cycle 11 asserted: version pill inline flex centred with height auto,
+light subpage ivory wash overlay plus softening filter, Prove antique
+gold both themes, footer gaps plus microcopy floor, warm taupe hero copy,
+uniform light card tint with Robotics border only stronger, assets v031
+plus v0.3.1 footer label on every page.
 
 ## Stale cache items proven correct in live HTML
 
