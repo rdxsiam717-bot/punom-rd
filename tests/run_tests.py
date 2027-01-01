@@ -209,8 +209,8 @@ def main():
     asset_refs = []
     for f in FILES:
         asset_refs += re.findall(r'assets/(?:site\.css|images\.css|site\.js|site-config\.js|favicon\.svg)[^"]*', read(f))
-    check('every asset reference versioned v027',
-          bool(asset_refs) and all(r.endswith('?v=027') for r in asset_refs),
+    check('every asset reference versioned v028',
+          bool(asset_refs) and all(r.endswith('?v=028') for r in asset_refs),
           f'{len(asset_refs)} refs')
     brown = ['#c9930a', '#7d5c14', '#92400e', '#78350f', '#a16207', '#854d0e']
     grad_defs = ' '.join(re.findall(r'linear-gradient\([^)]*\)', css)).lower()
@@ -394,15 +394,19 @@ def main():
     import base64 as _b64, hashlib as _hl
     images_css = read('assets/images.css')
     uris = re.findall(r'data:image/webp;base64,([A-Za-z0-9+/=]+)', images_css)
-    check('three exact concept images embedded', len(uris) == 3, str(len(uris)))
+    check('seven exact concept images embedded', len(uris) == 7, str(len(uris)))
     hashes = sorted(_hl.sha256(_b64.b64decode(u)).hexdigest() for u in uris)
     check('embedded images decode to exact approved bytes', hashes == sorted([
         'cbbed7fa491d8e946c144453a304c6565724ca9d3c4776669b8689b03aa2ff00',
         '0cd011408463577e09b94b9cb0548736148a6c4b987459c708996139ba44534b',
-        '5faf1b73e5c535af493913b37f3f9b208af3ba7e00b6ce2a394355553d4ec16c']), str(hashes))
+        '5faf1b73e5c535af493913b37f3f9b208af3ba7e00b6ce2a394355553d4ec16c',
+        'ea39aa252405d019116f9d59c5fb4048aaee80d8c7a787af238b646632cc66db',
+        '8577440a67e4db963902cfeccd059e25edb2ba55053dda2a4836a7dc38c31279',
+        '44994679c0b7ee1b826af764be7599a5966d8c37c59fd4762d8befeeea46c833',
+        '13a4bc419849a30e3841db3576282471ed48ed10c79f17e0e414baa0d85ad691']), str(hashes))
     check('theme swap hero image dark light', '[data-theme=light]{--img-hero:url(' in images_css
           and '[data-theme=dark]{--img-hero:url(' in images_css)
-    check('images css linked versioned every page', all('images.css?v=027' in read(f) for f in FILES))
+    check('images css linked versioned every page', all('images.css?v=028' in read(f) for f in FILES))
     check('light gradient scholarly amber gold',
           '#b8860b 68%,#c9a227 100%' in css)
     check('dark depth wash below hero', '[data-theme=dark] body{background:radial-gradient' in css)
@@ -423,6 +427,18 @@ def main():
           and '#search-btn{display:none}' in css)
     check('width matrix documented', 'Width matrix' in read('TEST-REPORT.md')
           and '2560' in read('TEST-REPORT.md'))
+
+    # v0.2.8 fix cycle 8
+    check('oval chip stretch removed top auto', '.pv-chip-a{top:auto;bottom:20px;left:20px;height:auto;max-height:48px' in css)
+    for page,cls in [('research','pv-research'),('ventures','pv-ventures'),('publications','pv-publications'),('prototypes','pv-prototypes'),('labs','pv-labs'),('about','pv-about'),('careers','pv-careers'),('contact','pv-contact')]:
+        check(f'distinct photo class {page}', f'page-visual pv-photo {cls}' in read(f'{page}/index.html'))
+    check('distinct image vars defined', all(v in images_css for v in ['--img-research','--img-ventures','--img-publications','--img-prototypes']))
+    check('footer planning note under brand', home.find('foot-plan') < home.find('EXPLORE'))
+    check('footer company space filled planned ownership', 'Ownership design stays planned.' in home)
+    check('footer network lighter hierarchy cycle8', 'ul.network b{display:inline;font-size:12px;font-weight:600;color:var(--muted)}' in css)
+    check('light card separation stronger', '[data-theme=light] .card,[data-theme=light] .pillar{background:linear-gradient(160deg,rgba(255,255,255,.96)' in css)
+    check('partner gradient restraint gold italic final word', all('gold-italic">together.</em>' in read(f) for f in FILES if 'Partner enquiry' in read(f)))
+    check('light hero stronger left scrim', 'rgba(247,242,231,.98) 0,rgba(247,242,231,.90) 38%' in css)
     # Domain switch proof on a temp copy
     with tempfile.TemporaryDirectory() as tmp:
         copy_root = os.path.join(tmp, 'site')
@@ -451,7 +467,7 @@ def main():
     total = sum(os.path.getsize(os.path.join(dp, n)) for dp, _, ns in os.walk(ROOT)
                 for n in ns if 'screenshots' not in dp)
     print(f'site weight bytes: {total}')
-    check('weight under 1150KB with exact concept images embedded', total < 1_150_000, str(total))
+    check('weight under 1750KB with seven exact images embedded', total < 1_750_000, str(total))
     server.shutdown()
     print(f'{passed} passed, {failed} failed')
     for f in failures:

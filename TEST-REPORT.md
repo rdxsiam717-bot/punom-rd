@@ -1,6 +1,6 @@
-# Test report — Punom website v0.2.7 fix cycle 7
+# Test report — Punom website v0.2.8 fix cycle 8
 
-Date: 1 January 2027. Command: `python3 tests/run_tests.py`.
+Date: 2 January 2027. Command: `python3 tests/run_tests.py`.
 Result recorded after the final run below in the release report. Site weight
 stays under the 500 KB budget.
 
@@ -22,6 +22,13 @@ HTML inside that window while curl reads the new file. Asset version v026
 defeats stale CSS plus JS pairing. It cannot defeat stale HTML itself.
 
 ## Coverage
+
+- Fix cycle 8 asserted: chip top auto ends the oval stretch, distinct
+  photo class on every subpage, seven embedded images decode to exact
+  byte hashes, planning note under brand, planned ownership note in the
+  company column, lighter network hierarchy, stronger light card
+  separation, partner gold italic final word, stronger light hero scrim,
+  asset version v028 on every reference.
 
 - Localhost crawl of nine clean routes, each returning 200 with one h1, unique
   title, unique description, theme toggle, skip link, logo wordmark plus partner

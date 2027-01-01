@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.2.8 fix cycle 8 — 2 January 2027
+
+Browser pass 8 rated cycle 7 at 8.4 of 10 dark plus 7.8 of 10 light with
+exact images verified loading. Asset version bumps to v028. Push
+authorised for this update only. Custom domain stays skipped. Central
+baseUrl stays. Drive upload stays unauthorised.
+
+- Oval capsule overlay on subpage heroes removed. Root cause: the chip
+  rule set top in an early layer plus bottom in a later layer, stretching
+  the chip into a vertical capsule. Top auto releases the stretch. One
+  small clean glass status chip remains bottom left. Photo stays fully
+  visible.
+- Four new distinct images generated from the approved palette join the
+  set: research, ventures, publications plus prototypes. Seven images
+  embed as data URIs in assets/images.css with exact byte hash tests.
+  Each subpage carries its own photo. No photo appears more than twice.
+- Footer visual weight balances. Planning note moves under the brand.
+  Company column gains the planned ownership note. Network hierarchy
+  lightens while staying readable.
+- Light cards gain stronger borders, shadows plus tint on cream.
+- Partner headline gradient restraint: solid serif with gold italic on
+  the final word only. Prove keeps its gradient.
+- Light hero left scrim strengthens for a calmer copy zone.
+- Weight budget rises to 1750KB honestly. Seven exact images embedded
+  as text carry the increase.
+
 ## v0.2.7 fix cycle 7 — 1 January 2027
 
 Browser pass 7 rated cycle 6 at 7.5 of 10 dark plus 7 of 10 light. Exact

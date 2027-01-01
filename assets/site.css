@@ -660,3 +660,36 @@ h1.page-title{font-size:clamp(40px,13vw,52px)}
 ul.network{grid-template-columns:1fr}
 .labs-chip{left:12px;right:12px}
 }
+
+/* v0.2.8 fix cycle 8: oval chip stretch removed, distinct page photos,
+   footer weight, light separation, gradient restraint. */
+/* 1 Chip height fixed: earlier top plus later bottom stretched the chip
+   into a vertical capsule. Top auto releases the stretch. */
+.pv-chip-a{top:auto;bottom:20px;left:20px;height:auto;max-height:48px;line-height:1.35}
+@media (max-width:640px){.pv-chip-a{top:auto;bottom:12px;left:12px}}
+/* 2 Distinct photo per subpage, no photo more than twice */
+.page-visual.pv-research{background-image:linear-gradient(0deg,rgba(5,8,22,.42),transparent 46%),var(--img-research);background-position:center}
+.page-visual.pv-ventures{background-image:linear-gradient(0deg,rgba(5,8,22,.42),transparent 46%),var(--img-ventures);background-position:center}
+.page-visual.pv-publications{background-image:linear-gradient(0deg,rgba(5,8,22,.42),transparent 46%),var(--img-publications);background-position:center}
+.page-visual.pv-prototypes{background-image:linear-gradient(0deg,rgba(5,8,22,.42),transparent 46%),var(--img-prototypes);background-position:center}
+.page-visual.pv-about{background-image:linear-gradient(0deg,rgba(5,8,22,.42),transparent 46%),var(--img-hero);background-position:78% center}
+.page-visual.pv-careers{background-image:linear-gradient(0deg,rgba(5,8,22,.42),transparent 46%),var(--img-ventures);background-position:24% center}
+.page-visual.pv-contact{background-image:linear-gradient(0deg,rgba(5,8,22,.42),transparent 46%),var(--img-hero);background-position:18% center}
+[data-theme=light] .page-visual.pv-research,[data-theme=light] .page-visual.pv-ventures,[data-theme=light] .page-visual.pv-publications,[data-theme=light] .page-visual.pv-prototypes,[data-theme=light] .page-visual.pv-careers{background-image:linear-gradient(0deg,rgba(247,242,231,.30),transparent 46%),var(--img-research)}
+[data-theme=light] .page-visual.pv-ventures,[data-theme=light] .page-visual.pv-careers{background-image:linear-gradient(0deg,rgba(247,242,231,.30),transparent 46%),var(--img-ventures)}
+[data-theme=light] .page-visual.pv-publications{background-image:linear-gradient(0deg,rgba(247,242,231,.30),transparent 46%),var(--img-publications)}
+[data-theme=light] .page-visual.pv-prototypes{background-image:linear-gradient(0deg,rgba(247,242,231,.30),transparent 46%),var(--img-prototypes)}
+/* 3 Footer visual weight balanced, network lighter hierarchy readable */
+.foot-grid{grid-template-columns:1.35fr .8fr .95fr 1.25fr;gap:32px}
+ul.network{font-size:12px;line-height:1.55;gap:7px 18px;opacity:.92}
+ul.network b{display:inline;font-size:12px;font-weight:600;color:var(--muted)}
+.foot-plan{margin-top:14px}
+@media (max-width:1020px){.foot-grid{grid-template-columns:1fr 1fr}}
+/* 4 Light card separation stronger on cream */
+[data-theme=light] .card,[data-theme=light] .pillar{background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(226,234,250,.92));border:1px solid rgba(88,104,160,.34);box-shadow:0 18px 42px rgba(38,54,110,.16)}
+[data-theme=light] .labs-card{border:1px solid rgba(88,104,160,.30);box-shadow:0 22px 50px rgba(38,54,110,.18)}
+/* 5 Gradient restraint: partner final word gold italic only */
+.gold-italic{font-style:italic;color:#c9a227}
+[data-theme=light] .gold-italic{color:#a87c0a}
+/* 6 Light hero stronger left scrim for copy zone */
+[data-theme=light] .hero{background-image:linear-gradient(90deg,rgba(247,242,231,.98) 0,rgba(247,242,231,.90) 38%,rgba(247,242,231,.34) 62%,rgba(247,242,231,0) 82%),linear-gradient(0deg,#f7f2e7 0,transparent 24%),var(--img-hero)}
