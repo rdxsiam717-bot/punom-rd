@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.2.9 fix cycle 9 — 2 January 2027
+
+Browser pass 9 rated cycle 8 at 8.7 of 10 dark plus 8.2 of 10 light.
+Asset version bumps to v029. Push authorised for this update only.
+Custom domain stays skipped. Central baseUrl stays. Drive upload stays
+unauthorised.
+
+- Scholar gradient restraint: hero gradient words run gold to ivory in
+  dark plus amber gold in light. Prove keeps a subtle violet to gold
+  signature on home only. Card top strips become single gold hairlines.
+  Icons turn duotone navy plus gold. Primary calls keep concept violet
+  to cyan. No other rainbow remains.
+- Repetition falls: closing blocks vary per subpage. Research closing
+  emphasises publications plus evidence. Labs emphasises the bench.
+  Ventures emphasises partner validation. Every subpage carries page
+  specific partner copy, labs heading, labs copy plus photo crop.
+- Footer density lightens: network entries keep all thirteen with
+  lighter weight plus spacing. Ownership paragraph shortens. Explore
+  gains a focus areas list to balance right heaviness.
+- Light cards turn warm ivory gold instead of cool blue.
+- Light hero washout falls: image layer gains saturation plus contrast
+  through a filtered background layer under the scrim. Floating cards
+  gain stronger border, shadow plus opacity.
+- Dark subpage photos on cream gain a gold hairline frame plus soft
+  shadow, with a slight brightness lift in light theme.
+
 ## v0.2.8 fix cycle 8 — 2 January 2027
 
 Browser pass 8 rated cycle 7 at 8.4 of 10 dark plus 7.8 of 10 light with

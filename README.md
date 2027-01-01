@@ -1,6 +1,6 @@
 # Punom Research And Development Ventures website
 
-Version v0.2.8 fix cycle 8 on the v0.2.0 rebuild. Rebuilt from scratch on 1 January 2027 to match the approved
+Version v0.2.9 fix cycle 9 on the v0.2.0 rebuild. Rebuilt from scratch on 1 January 2027 to match the approved
 Cinematic Scholar concept after Hriduan judged the v0.1.0 live site a mismatch.
 Push plus GitHub Pages verification for this rebuild update were authorised in the
 rebuild dispatch. Custom domain connection stays skipped until Hriduan is ready.
@@ -27,7 +27,7 @@ works today with a future root domain tomorrow.
 
 ## Asset versioning plus self-sufficient SVG
 
-Every asset reference carries a version query. Current release uses v028 on the
+Every asset reference carries a version query. Current release uses v029 on the
 stylesheet, both scripts plus the favicon. Bump the version on every release so a
 returning visitor never pairs new HTML with stale cached CSS. Every inline SVG is
 self-sufficient: width plus height plus fill plus stroke attributes live in the
@@ -141,3 +141,17 @@ mandate overrides the concept art.
 | Background | Deep navy dark, pearl cream light | Matched #050816 plus #f7f2e7 |
 | Trust row | Avatar circles plus star rating in concept art | Text only, fake rating refused by truth rule |
 
+
+## Fix cycle 9 polish
+
+Browser pass 9 rated cycle 8 at 8.7 of 10 dark plus 8.2 of 10 light.
+Gradient words now run gold to ivory in dark plus amber gold in light.
+Prove keeps a subtle violet to gold signature on home only. Primary
+calls keep concept violet to cyan. Card strips are single gold hairlines.
+Icons are duotone navy plus gold. Closing blocks vary per subpage with
+page specific partner copy, labs headings, labs copy plus photo crops.
+Footer network lightens. Explore gains a focus areas list. Ownership
+note shortens. Light cards turn warm ivory gold. Light hero image layer
+gains saturation plus contrast. Floating cards gain border plus shadow.
+Subpage photos gain a gold hairline frame plus soft shadow, with a
+brightness lift in light theme. Assets bump to v029.

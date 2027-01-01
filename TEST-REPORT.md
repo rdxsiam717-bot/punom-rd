@@ -1,4 +1,4 @@
-# Test report — Punom website v0.2.8 fix cycle 8
+# Test report — Punom website v0.2.9 fix cycle 9
 
 Date: 2 January 2027. Command: `python3 tests/run_tests.py`.
 Result recorded after the final run below in the release report. Site weight
@@ -22,6 +22,15 @@ HTML inside that window while curl reads the new file. Asset version v026
 defeats stale CSS plus JS pairing. It cannot defeat stale HTML itself.
 
 ## Coverage
+
+- Fix cycle 9 asserted: gold to ivory gradient dark, amber gold light,
+  Prove violet gold signature home only, gold hairline card strips,
+  duotone gold icons, primary violet cyan kept, partner copy varied on
+  eight subpages, labs headings varied on seven subpages, labs crops
+  varied, footer network lighter, explore focus areas present,
+  ownership shortened, warm ivory gold light cards, light hero
+  saturation filter layer, stronger light floating cards, gold photo
+  frame plus light brightness lift, asset version v029 everywhere.
 
 - Fix cycle 8 asserted: chip top auto ends the oval stretch, distinct
   photo class on every subpage, seven embedded images decode to exact

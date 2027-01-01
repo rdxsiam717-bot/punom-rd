@@ -209,8 +209,8 @@ def main():
     asset_refs = []
     for f in FILES:
         asset_refs += re.findall(r'assets/(?:site\.css|images\.css|site\.js|site-config\.js|favicon\.svg)[^"]*', read(f))
-    check('every asset reference versioned v028',
-          bool(asset_refs) and all(r.endswith('?v=028') for r in asset_refs),
+    check('every asset reference versioned v029',
+          bool(asset_refs) and all(r.endswith('?v=029') for r in asset_refs),
           f'{len(asset_refs)} refs')
     brown = ['#c9930a', '#7d5c14', '#92400e', '#78350f', '#a16207', '#854d0e']
     grad_defs = ' '.join(re.findall(r'linear-gradient\([^)]*\)', css)).lower()
@@ -406,7 +406,7 @@ def main():
         '13a4bc419849a30e3841db3576282471ed48ed10c79f17e0e414baa0d85ad691']), str(hashes))
     check('theme swap hero image dark light', '[data-theme=light]{--img-hero:url(' in images_css
           and '[data-theme=dark]{--img-hero:url(' in images_css)
-    check('images css linked versioned every page', all('images.css?v=028' in read(f) for f in FILES))
+    check('images css linked versioned every page', all('images.css?v=029' in read(f) for f in FILES))
     check('light gradient scholarly amber gold',
           '#b8860b 68%,#c9a227 100%' in css)
     check('dark depth wash below hero', '[data-theme=dark] body{background:radial-gradient' in css)
@@ -439,6 +439,25 @@ def main():
     check('light card separation stronger', '[data-theme=light] .card,[data-theme=light] .pillar{background:linear-gradient(160deg,rgba(255,255,255,.96)' in css)
     check('partner gradient restraint gold italic final word', all('gold-italic">together.</em>' in read(f) for f in FILES if 'Partner enquiry' in read(f)))
     check('light hero stronger left scrim', 'rgba(247,242,231,.98) 0,rgba(247,242,231,.90) 38%' in css)
+    # v0.2.9 fix cycle 9
+    check('scholar gradient gold to ivory dark', '.grad-text{background:linear-gradient(92deg,#d9a420 0,#f5c542 52%,#f7f2e7 100%)' in css)
+    check('scholar gradient amber gold light', '[data-theme=light] .grad-text{background:linear-gradient(92deg,#a87c0a 0,#c2740a 55%,#b8860b 100%)' in css)
+    check('prove signature violet gold home only', 'grad-text grad-signature">Prove.' in home and '.grad-signature{background:linear-gradient(92deg,#8b5cf6' in css)
+    check('card gold hairline strips', '.card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px' in css and '#c9a227 22%' in css)
+    check('icons duotone gold', '.pillar .p-icon,.card .c-icon{color:#c9a227}' in css and '.ic .a{stroke:#c9a227}' in css)
+    check('primary cta violet cyan kept', '.btn-grad{background:linear-gradient(92deg,#7c3aed,#2563eb 55%,#06b6d4);color:#fff}' in css)
+    for page,phrase in [('research','Bring a question worth proving'),('labs','Help shape a bench for proof'),('ventures','Turn validated research into products'),('prototypes','Test early builds with honest limits'),('publications','Keep the public record honest'),('careers','Grow through careful building'),('about','Build the institute with patience'),('contact','Start with honest scope')]:
+        check(f'partner copy varied {page}', phrase in read(f'{page}/index.html'))
+    for page,phrase in [('research','From questions to a working'),('ventures','A bench where products earn'),('prototypes','Where early builds meet real'),('publications','The bench behind the'),('careers','Learn beside the'),('about','A home for careful'),('contact','See where enquiries could')]:
+        check(f'labs heading varied {page}', phrase in read(f'{page}/index.html'))
+    check('labs crops varied', all(f'crop-{p}' in read(f'{p}/index.html') for p in ['research','ventures','prototypes','publications','careers','about','contact']))
+    check('footer network lighter cycle9', 'ul.network{font-size:11.5px;line-height:1.5;gap:6px 16px;opacity:.86;font-weight:400}' in css)
+    check('footer explore focus areas', 'foot-focus' in home and 'AI and Software' in home and 'Robotics and Automation' in home)
+    check('footer ownership shortened', 'Ownership design stays planned. Hamim leads it.' in home)
+    check('light cards warm ivory gold', '[data-theme=light] .card,[data-theme=light] .pillar{background:linear-gradient(160deg,#fffdf6,#f7ecd2)' in css)
+    check('light hero saturation filter layer', 'filter:saturate(1.38) contrast(1.12)' in css)
+    check('light float cards stronger', 'rgba(255,253,246,.78)' in css and 'rgba(168,124,10,.48)' in css)
+    check('subpage photo gold frame light lift', '.page-visual.pv-photo{border:1px solid rgba(201,162,39,.55)' in css and 'filter:brightness(1.06) saturate(1.08)' in css)
     # Domain switch proof on a temp copy
     with tempfile.TemporaryDirectory() as tmp:
         copy_root = os.path.join(tmp, 'site')
