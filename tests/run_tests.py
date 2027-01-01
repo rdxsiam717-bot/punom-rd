@@ -79,7 +79,7 @@ def main():
         check(f'route {route} config script loaded', 'assets/site-config.js' in html)
         check(f'route {route} share link', 'data-share' in html)
         body = html.split('<body>', 1)[1] if '<body>' in html else ''
-        allowed_ext = {'omor-consortium','omor-foundation','fawzia-agro','prianta-boutique','saffron-dine','dailybasket','swifthaul','lexbridge','community-complex'}
+        allowed_ext = {'omor-consortium','farzana-foundation','fawzia-agro','prianta-boutique','saffron-dine','dailybasket','swifthaul','lexbridge','community-complex'}
         ext_slugs = set(re.findall(r'hriduan-workspace\.github\.io/([a-z0-9-]+)/', body))
         check(f'route {route} external links only verified interconnected', ext_slugs <= allowed_ext, str(ext_slugs))
         check(f'route {route} theme toggle', 'id="theme-toggle"' in html)
@@ -211,8 +211,8 @@ def main():
     asset_refs = []
     for f in FILES:
         asset_refs += re.findall(r'assets/(?:site\.css|images\.css|site\.js|site-config\.js|favicon\.svg)[^"]*', read(f))
-    check('every asset reference versioned v039',
-          bool(asset_refs) and all(r.endswith('?v=039') for r in asset_refs),
+    check('every asset reference versioned v040',
+          bool(asset_refs) and all(r.endswith('?v=040') for r in asset_refs),
           f'{len(asset_refs)} refs')
     brown = ['#c9930a', '#7d5c14', '#92400e', '#78350f', '#a16207', '#854d0e']
     grad_defs = ' '.join(re.findall(r'linear-gradient\([^)]*\)', css)).lower()
@@ -407,7 +407,7 @@ def main():
         'f12cccf78e6409a04e85033fa75ef6f01e5053654fb980ee5c492c94cd35dd5c']), str(hashes))
     check('theme swap hero image dark light', '[data-theme=light]{--img-hero:url(' in images_css
           and '[data-theme=dark]{--img-hero:url(' in images_css)
-    check('images css linked versioned every page', all('images.css?v=039' in read(f) for f in FILES))
+    check('images css linked versioned every page', all('images.css?v=040' in read(f) for f in FILES))
     check('light gradient scholarly amber gold',
           '#b8860b 68%,#c9a227 100%' in css)
     check('dark depth wash below hero', '[data-theme=dark] body{background:radial-gradient' in css)
@@ -464,14 +464,14 @@ def main():
     check('prove gradient gold from 55 light', '[data-theme=light] .grad-signature{background:linear-gradient(92deg,#6d3fd4 0,#7c3aed 30%,#d97706 55%,#b8860b 100%)' in css)
     check('footer network 12.5 readable both themes', 'ul.network{font-size:12.5px;line-height:1.6;gap:8px 18px;opacity:1;color:#c3cbe6}' in css and '[data-theme=light] ul.network{color:#3d4a70}' in css)
     check('footer principles clutter removed every page', all('foot-principles' not in read(f) for f in FILES))
-    check('version label footer every page', all('foot-version">v0.3.8' in read(f) for f in FILES))
+    check('version label footer every page', all('foot-version">v0.3.9' in read(f) for f in FILES))
     check('light hero sky violet tint', 'rgba(224,232,250,.96) 0' in css and 'rgba(167,139,250,.34)' in css)
     check('light float cards opacity up', 'rgba(255,253,246,.92)' in css)
     check('light photos softened gold frame', 'filter:brightness(1.12) saturate(.82) contrast(.96)' in css and 'border:2px solid rgba(168,124,10,.65)' in css)
     check('light filter pill warm ivory gold', '[data-theme=light] .chips{background:linear-gradient(92deg,#fffdf6,#f7ecd2)' in css)
     check('light body warm navy grey', '[data-theme=light]{--muted:#54493a;--faint:#6b5d49}' in css)
     check('small dots gold navy', '.dots i:nth-child(2){background:#101a38;box-shadow:inset 0 0 0 2px #c9a227}' in css)
-    check('asset version v039 images', all('images.css?v=039' in read(f) for f in FILES))
+    check('asset version v040 images', all('images.css?v=040' in read(f) for f in FILES))
     # v0.3.1 fix cycle 11
     check('version pill small centred no stretch', '.foot-version{display:inline-flex;align-items:center;justify-content:center;height:auto;min-height:0;align-self:center;padding:2px 10px;line-height:1.4' in css and '.foot-base{align-items:center}' in css)
     check('light subpage ivory wash layer', '[data-theme=light] .page-visual.pv-photo::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:rgba(247,242,231,.28)' in css)
@@ -536,7 +536,7 @@ def main():
     check('footer mobile 320 375 compact dividers', '@media (max-width:640px){footer.site{padding:24px 0 16px}.foot-grid{grid-template-columns:1fr;gap:16px}.foot-grid>div+div{border-top:1px solid var(--border);padding-top:14px}' in css)
     check('footer small phone network two tight columns', '@media (max-width:380px){ul.network{grid-template-columns:1fr 1fr;font-size:12px}' in css)
     check('footer tv 2560 gap capped', '@media (min-width:2000px){.foot-grid{gap:18px 28px}footer.site{padding:32px 0 20px}}' in css)
-    check('footer label v038 every page', all('foot-version">v0.3.8' in read(f) for f in FILES))
+    check('footer label v039 every page', all('foot-version">v0.3.9' in read(f) for f in FILES))
     check('footer network three subcolumns desktop', 'ul.network{grid-template-columns:repeat(3,1fr);gap:12px 14px;line-height:1.55}' in css)
     check('footer network column widened', '.foot-grid{grid-template-columns:1.15fr .95fr .95fr 2.1fr;gap:16px 24px;align-items:start}' in css)
     check('footer descriptor clutter removed every page', all('foot-desc' not in read(f) for f in FILES))
@@ -562,20 +562,20 @@ def main():
     check('footer network names only no descriptors', all(all(d not in read(f) for d in ['parent group in planning','technology publication','gaming publication','energy saving products','voice technology','university platform','integrated farm in planning','fashion house in planning','restaurants in planning','supershops in planning','transport in planning','law firm in planning','community project in planning']) for f in FILES))
     check('footer network balanced 7 6 names present', all(all(n in read(f) for n in ['Omor Consortium','TechnoGalaxy','GameVerse','BijliBondhu','Auralyn','UniBuddy','Fawzia Agro','Prianta Boutique','Saffron Dine','DailyBasket','SwiftHaul','Lexbridge','Community Complex']) for f in FILES))
     check('footer clutter classes removed every page', all(all(c not in read(f) for c in ['foot-desc','foot-principles','foot-status','foot-brand-focus','foot-plan','foot-mini','network-cols']) for f in FILES))
-    check('footer bottom bar copy version share', all('foot-copy' in read(f) and 'foot-version\">v0.3.8' in read(f) and 'foot-share' in read(f) for f in FILES))
+    check('footer bottom bar copy version share', all('foot-copy' in read(f) and 'foot-version\">v0.3.9' in read(f) and 'foot-share' in read(f) for f in FILES))
     check('footer cols css four columns network two subcolumns', '.foot-cols{display:grid;grid-template-columns:.8fr .8fr 1fr 1.7fr;gap:28px' in css and '.foot-network{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}' in css)
     check('footer rows 34 desktop phone', '.foot-links a{min-height:32px}' in css and '.foot-network li{min-height:32px}' in css and '.foot-links a{min-height:34px}' in css)
     check('footer phone strips focus network', '.foot-col-focus,.foot-col-network{grid-column:1/-1}' in css and '.foot-network li{display:inline' in css)
-    check('footer assets v039 every page', all('site.css?v=039' in read(f) and 'images.css?v=039' in read(f) for f in FILES))
-    # v0.3.8 interconnected links plus richer content plus Farzana rename
+    check('footer assets v040 every page', all('site.css?v=040' in read(f) and 'images.css?v=040' in read(f) for f in FILES))
+    # v0.3.9 interconnected links plus richer content plus Farzana rename
     check('farzana foundation every page old names zero', all('Farzana Foundation' in read(f) and 'Omor Foundation' not in read(f) and 'Farzan Foundation' not in read(f) for f in FILES))
     check('consortium hub link every page', all('https://hriduan-workspace.github.io/omor-consortium/' in read(f) for f in FILES))
-    check('verified sister links footer every page', all(all(u in read(f) for u in ['fawzia-agro/','prianta-boutique/','saffron-dine/','dailybasket/','swifthaul/','lexbridge/','community-complex/','omor-foundation/']) for f in FILES))
+    check('verified sister links footer every page', all(all(u in read(f) for u in ['fawzia-agro/','prianta-boutique/','saffron-dine/','dailybasket/','swifthaul/','lexbridge/','community-complex/','farzana-foundation/']) for f in FILES))
     check('unverified sisters unlinked names only', all(all(x not in read(f) for x in ['github.io/technogalaxy','github.io/gameverse','github.io/bijlibondhu','github.io/auralyn','github.io/unibuddy']) for f in FILES))
     check('rich sections every header page', all(read(f).count('rich-block')>=3 for f in FILES if f!='404.html'))
     check('faq every header page', all(read(f).count('faq-item')>=4 for f in FILES if f!='404.html'))
     check('network strip hub pages', all('net-strip' in read(f) for f in ['index.html','ventures/index.html','about/index.html','contact/index.html']))
-    check('footer label v038 assets v039', all('foot-version\">v0.3.8' in read(f) and 'site.css?v=039' in read(f) for f in FILES))
+    check('footer label v039 assets v040', all('foot-version\">v0.3.9' in read(f) and 'site.css?v=040' in read(f) for f in FILES))
     # v0.3.3 hi-res image upgrade
     sizes = sorted(len(_b64.b64decode(u)) for u in uris)
     check('hi-res image byte sizes exact', sizes == sorted([300870,233112,308664,310292,236690,242552,321656]), str(sizes))
