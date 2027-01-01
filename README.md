@@ -1,9 +1,9 @@
 # Punom Research And Development Ventures website
 
-Checkpoint v0.1.0. Built 31 December 2026. No deployment. No Drive upload yet.
+Checkpoint v0.1.0. Built 31 December 2026. No Drive upload yet.
 Direction approved by Hriduan on 1 January 2027. Push to GitHub approved by Hriduan on
-1 January 2027 for this website update only. GitHub Pages plus custom domain plus Drive
-upload still wait for separate decisions.
+1 January 2027 for this website update only. GitHub Pages enablement approved by Hriduan
+on 1 January 2027. Custom domain plus Drive upload still wait for separate decisions.
 
 ## Purpose
 
@@ -46,8 +46,16 @@ canonicals, sitemap or social cards. The custom not-found page is the single fil
 ## Canonical plus domain decision
 
 Domain: Not stated. Canonicals, Open Graph URLs plus sitemap locations therefore use clean
-relative routes. No placeholder host is presented as live. Before launch, replace relative
-locations with the single approved absolute host, choose apex or www once, then re-run tests.
+relative routes. Internal links plus asset references are relative too: the home page uses
+paths such as `assets/site.css` plus `research/`, depth one pages use `../assets/site.css`
+plus `../research/` plus `../` for home. The same files therefore work at a domain root plus
+under the GitHub Pages project subpath. No placeholder host is presented as live. After a
+custom domain decision, replace relative locations with the single approved absolute host,
+choose apex or www once, then re-run tests.
+Known limitation: the custom not-found page uses relative links too. It resolves correctly
+when served at the site root plus one level deep. At a deeper unknown address its stylesheet
+plus links can miss, because a static page cannot know its serving depth without a known
+host or subpath. The page text plus section search still render in that case.
 
 ## Local run
 
@@ -97,8 +105,8 @@ wider measure on very large screens.
 ## Deployment boundary
 
 Push to main approved by Hriduan on 1 January 2027 for this website update only. GitHub
-Pages plus custom domain steps still wait for separate decisions. After those decisions
-only: enable Pages, set the custom domain in Pages settings,
+Pages enablement approved by Hriduan on 1 January 2027. Custom domain steps still wait
+for a separate decision. After that decision only: set the custom domain in Pages settings,
 add documented DNS records, enforce HTTPS after certificate issuance, then verify live URL,
 title, canonical, sitemap, robots, key routes, theme parity, mobile layout plus interlinks
 before reporting live. Rollback stays a revert commit plus redeploy with live verification.
@@ -108,6 +116,7 @@ CNAME file only where the publishing source requires it. Never guessed.
 
 - Direction approved by Hriduan on 1 January 2027 for this website update only
 - Push approval recorded 1 January 2027 for this website update only
+- GitHub Pages enablement approval recorded 1 January 2027
 - Domain decision plus absolute canonicals still open
 - Visual screenshot pass in a real browser
 - Drive ZIP upload plus PDF upload to the corresponding Drive folder

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Punom local checkpoint tests. Standard library only. No network beyond localhost."""
 import http.server, pathlib, re, threading, urllib.request, urllib.error, sys
+from urllib.parse import urljoin, urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROUTES = ["/", "/research/", "/ventures/", "/publications/", "/about/", "/contact/"]
@@ -38,20 +39,49 @@ for route in ROUTES + ["/assets/site.css", "/assets/site.js", "/robots.txt", "/s
     except Exception as e:
         check(f"GET {route} returns 200", False, str(e))
 
-# internal links resolve plus clean URL rules
-hrefs = set()
+# internal links are relative so the site works at a domain root plus under
+# a project subpath such as /punom-rd/ on GitHub Pages
+CANONICAL = {"/": "./", "/research/": "../research/", "/ventures/": "../ventures/",
+             "/publications/": "../publications/", "/about/": "../about/",
+             "/contact/": "../contact/"}
+root_relative = []
+for route in ROUTES + ["/404.html"]:
+    root_relative += [f"{route} {m}" for m in
+                      re.findall(r'(?:href|src|content)="(/[^"]*)"', pages.get(route, ""))]
+check("No root-relative href src or content references", not root_relative,
+      str(root_relative[:5]))
+
+resolved = set()
 for route in ROUTES:
-    hrefs.update(re.findall(r'href="(/[^"#]*)"', pages.get(route, "")))
-bad_html = [h for h in hrefs if h.endswith(".html")]
+    for h in re.findall(r'(?:href|src)="([^"#]+)"', pages.get(route, "")):
+        if h.startswith(("http://", "https://", "mailto:")):
+            continue
+        resolved.add(urlparse(urljoin(base + route, h)).path)
+bad_html = [h for h in resolved if h.endswith(".html")]
 check("No .html links in navigation or body", not bad_html, str(bad_html))
 check("Trailing slash on every directory link",
-      all(h.endswith("/") or "." in h.rsplit("/", 1)[-1] for h in hrefs), str(sorted(hrefs)))
-for h in sorted(hrefs):
+      all(h.endswith("/") or "." in h.rsplit("/", 1)[-1] for h in resolved),
+      str(sorted(resolved)))
+for h in sorted(resolved):
     try:
         with urllib.request.urlopen(base + h, timeout=5) as r:
             check(f"Internal link {h} resolves", r.status == 200)
     except Exception as e:
         check(f"Internal link {h} resolves", False, str(e))
+
+# every relative reference must land inside the site tree at a domain root
+# plus under the /punom-rd/ project subpath
+for mount in ("", "/punom-rd"):
+    escapes = []
+    for route in ROUTES:
+        for h in re.findall(r'(?:href|src)="([^"#]+)"', pages.get(route, "")):
+            if h.startswith(("http://", "https://", "mailto:")):
+                continue
+            path = urlparse(urljoin("http://127.0.0.1" + mount + route, h)).path
+            if not path.startswith(mount + "/"):
+                escapes.append(f"{route} {h} -> {path}")
+    check(f"Relative links stay inside mount {mount or '/'}", not escapes,
+          str(escapes[:5]))
 
 # --- HTML sanity ---
 titles, descs = [], []
@@ -63,8 +93,8 @@ for route in ROUTES:
     descs.append(d.group(1) if d else "")
     check(f"{route} one h1", len(re.findall(r"<h1[\s>]", html)) == 1)
     check(f"{route} lang plus viewport", 'lang="en"' in html and 'name="viewport"' in html)
-    check(f"{route} canonical is clean route",
-          f'<link rel="canonical" href="{route}">' in html)
+    check(f"{route} canonical is clean relative route",
+          f'<link rel="canonical" href="{CANONICAL[route]}">' in html)
     check(f"{route} skip link plus theme toggle plus network footer",
           'class="skip"' in html and "data-theme-toggle" in html and "Omor Consortium network" in html)
     imgs = re.findall(r"<img\b[^>]*>", html)
@@ -77,8 +107,10 @@ check("Unique descriptions", len(set(descs)) == len(descs))
 
 # sitemap plus robots
 sm = pages.get("/sitemap.xml", "")
-check("Sitemap lists every route with trailing slash",
-      all(f"<loc>{r}</loc>" in sm for r in ROUTES) and ".html" not in sm)
+check("Sitemap lists every route relative with trailing slash",
+      all(f"<loc>{loc}</loc>" in sm for loc in
+          ["./", "research/", "ventures/", "publications/", "about/", "contact/"])
+      and ".html" not in sm and "<loc>/" not in sm)
 check("Robots allows crawl", "Allow: /" in pages.get("/robots.txt", ""))
 
 # --- copy rules across site text files ---

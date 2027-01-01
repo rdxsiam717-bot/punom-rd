@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.1.0 GitHub Pages preparation — 1 January 2027
+
+Hriduan approved enabling GitHub Pages in the Punom R&D chat on 1 January 2027. As
+necessary preparation, every root-relative internal link, asset reference, canonical,
+Open Graph URL plus sitemap location became a relative path. The same files now work at a
+domain root plus under the project subpath. Custom domain plus Drive upload still wait for
+separate decisions. Pages enablement itself is a separate browser step after this push.
+Known limitation: the not-found page relative links can miss at a deeper unknown address.
+See README.md for the full note.
+
 ## v0.1.0 push approval — 1 January 2027
 
 Hriduan approved the push to GitHub in the Punom R&D chat on 1 January 2027. Scope is this
