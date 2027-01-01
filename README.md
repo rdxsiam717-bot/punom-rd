@@ -1,13 +1,13 @@
 # Punom Research And Development Ventures website
 
-Version v0.3.6 footer fix 3 plus phone screenshot fixes on the v0.3.3 hi-res image upgrade on the v0.2.0 rebuild. Rebuilt from scratch on 1 January 2027 to match the approved
+Version v0.3.7 footer redesign professional on the v0.3.3 hi-res image upgrade on the v0.2.0 rebuild. Rebuilt from scratch on 1 January 2027 to match the approved
 Cinematic Scholar concept after Hriduan judged the v0.1.0 live site a mismatch.
 Push plus GitHub Pages verification for this rebuild update were authorised in the
 rebuild dispatch. Custom domain connection stays skipped until Hriduan is ready.
 
 Live address today: https://hriduan-workspace.github.io/punom-rd/
 
-Footer v0.3.6: network entries redistribute 5, 4 plus 4 across explicit subcolumns. Foundation note spans the full network width aligned to column ends. Explore gains one descriptor line. Footer panel tint separates in both themes with warm sand plus a gold top border in light. Phone plus desktop-view near 980px compacts hard: brand full width, Explore plus Company side by side, network two readable 12.5px columns, link rows 38px, header pill smaller with 40px icon buttons plus readable wordmark. Prove gold portion strengthened. Assets v037 with v0.3.6 label.
+Footer v0.3.7 redesign: clean premium structure on every page. Top row carries the brand lockup with one short honest planning line plus a Partner button at right on desktop. Middle grid runs four columns. Explore holds seven links. Company holds About with Publications, Careers, Contact, Privacy plus Terms. Focus areas holds four links. Omor Network lists names only in two balanced subcolumns of seven plus six with zero descriptors. Omor Foundation independence sits on one full width line. Bottom bar runs copyright left with version pill centre plus Share right. Descriptor text, principles text, status lists plus duplicate focus blocks are removed from footer markup. Phone runs brand full width with Explore plus Company side by side at 34px rows. Focus plus Network run as compact full width strips with gold separators. Light panel separation strengthens with a deeper warm sand gradient plus a stronger gold top border. Header stays at the v0.3.6 compact form. Assets v038 with v0.3.7 label. Footer height estimate runs about 455px on desktop plus desktop-view width near 980px. True phone width near 375px estimates about 770px from CSS geometry since thirteen network names plus thirteen column links stack in strips. Visual proof rests on the next browser pass plus phone retest.
 
 Footer spacing v0.3.4: desktop padding 28px top with 18px bottom. Grid gap 16px rows with 24px columns. Heading margin 6px. Link rows hold 44px tap targets through padding inside each link. Explore links plus Company links sit in two tight columns. Duplicate planning plus focus notes stay hidden. Network rows use a 2px row gap. Bottom bar margin 16px with 12px top padding. Mobile padding 24px top with 16px bottom. Stacked columns use a 16px gap with small top dividers. TV gap stays capped at 18px rows with 28px columns.
 

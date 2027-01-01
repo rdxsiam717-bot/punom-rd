@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.3.7 footer redesign professional — 2 January 2027
+
+Hriduan judged the v0.3.6 footer unprofessional from his phone screenshot.
+Brand text sat half width. Explore plus Company carried tall gaps.
+Company carried clutter text. Network sat unbalanced at nine versus
+four with descriptors. Footer ran long. Redesign replaces the whole
+footer on all ten pages. Top row carries brand lockup with one short
+honest planning line plus Partner button right on desktop. Middle grid
+runs Explore with seven links, Company with six links, Focus areas
+with four links plus Omor Network names only in two balanced
+subcolumns of seven plus six. Foundation independence runs on one
+full width line. Bottom bar runs copyright left with version pill
+centre plus Share right. Descriptor, principles, status plus duplicate
+focus clutter leaves the markup entirely. Phone runs brand full width
+with Explore plus Company side by side at 34px rows. Focus plus
+Network run as compact strips. Light separation strengthens. Header
+stays unchanged. Assets bump to v038. Footer label reads v0.3.7.
+Push authorised. Custom domain stays skipped.
+
 ## v0.3.6 footer fix 3 plus phone screenshot fixes — 2 January 2027
 
 Browser pass rated dark 8 with light 7.5. Dead area sat under network
