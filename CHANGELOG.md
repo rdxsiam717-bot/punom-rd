@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.3.2 fix cycle 12 — 2 January 2027
+
+Pass 12 blocker repaired. Prove rendered as a solid gradient rectangle in
+both themes. Root cause: the v0.3.1 Prove rule used the background shorthand
+with no clip declaration, resetting background-clip to border-box. The final
+layer uses background-image only with clip after image, transparent text fill,
+inline-block plus descender room for every gradient word in both themes.
+Tests assert clip order plus no background shorthand in the final layer.
+Footer brand column gains a focus note. Primary CTA saturation deepens.
+Assets bump to v032. Footer label reads v0.3.2. Push authorised with Hriduan
+present. Custom domain stays skipped. Central baseUrl stays.
+
 ## v0.3.1 fix cycle 11 — 2 January 2027
 
 Pass 11 rated dark 9.2 of 10 plus light 8.6 of 10. Asset version bumps

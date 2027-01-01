@@ -1,6 +1,6 @@
 # Punom Research And Development Ventures website
 
-Version v0.3.1 fix cycle 11 polish on the v0.2.0 rebuild. Rebuilt from scratch on 1 January 2027 to match the approved
+Version v0.3.2 fix cycle 12 polish on the v0.2.0 rebuild. Rebuilt from scratch on 1 January 2027 to match the approved
 Cinematic Scholar concept after Hriduan judged the v0.1.0 live site a mismatch.
 Push plus GitHub Pages verification for this rebuild update were authorised in the
 rebuild dispatch. Custom domain connection stays skipped until Hriduan is ready.
@@ -27,7 +27,7 @@ works today with a future root domain tomorrow.
 
 ## Asset versioning plus self-sufficient SVG
 
-Every asset reference carries a version query. Current release uses v031 on the
+Every asset reference carries a version query. Current release uses v032 on the
 stylesheet, both scripts plus the favicon. Bump the version on every release so a
 returning visitor never pairs new HTML with stale cached CSS. Every inline SVG is
 self-sufficient: width plus height plus fill plus stroke attributes live in the

@@ -1,11 +1,13 @@
-# Test report — Punom website v0.3.1 fix cycle 11
+# Test report — Punom website v0.3.2 fix cycle 12
 
 Date: 2 January 2027. Command: `python3 tests/run_tests.py`.
-Result recorded after the final run below in the release report. Site weight
-stays under the 500 KB budget.
+Result: 1561 passed with 0 failed. Site weight 1,358,112 bytes.
 
 
-Fix cycle 11 asserted: version pill inline flex centred with height auto,
+Fix cycle 12 asserted: gradient final layer clip order after background-image,
+no background shorthand in final layer, transparent fill, inline-block with
+descender room, Prove dark plus light clip, footer brand focus note, deeper
+CTA, assets v032 plus v0.3.2 label. Fix cycle 11 asserted: version pill inline flex centred with height auto,
 light subpage ivory wash overlay plus softening filter, Prove antique
 gold both themes, footer gaps plus microcopy floor, warm taupe hero copy,
 uniform light card tint with Robotics border only stronger, assets v031

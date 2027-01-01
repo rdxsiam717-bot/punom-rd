@@ -806,3 +806,19 @@ ul.network b{font-size:12.5px}
 /* 6 Light cards uniform warm tint, Robotics border only stronger */
 [data-theme=light] .card,[data-theme=light] .pillar,[data-theme=light] .pillar.hot{background:linear-gradient(160deg,#fffdf6,#f7ecd2)}
 [data-theme=light] .pillar.hot{border:1.5px solid rgba(168,124,10,.62)}
+
+/* v0.3.2 fix cycle 12: gradient text clip regression repair.
+   Root cause: the v0.3.1 Prove rule used the background shorthand with no
+   clip declaration, which reset background-clip to border-box and painted a
+   solid rectangle. Final layer uses background-image only, clip after image,
+   transparent fill, inline-block with descender room. Applies to every
+   gradient word in both themes, not only Prove. */
+.grad-text,.grad-signature{display:inline-block;padding-bottom:.1em;margin-bottom:-.1em;background-image:linear-gradient(92deg,#d9a420 0,#f5c542 52%,#f7f2e7 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+[data-theme=light] .grad-text{background-image:linear-gradient(92deg,#a87c0a 0,#c2740a 55%,#b8860b 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.grad-signature{background-image:linear-gradient(92deg,#8b5cf6 0,#7c3aed 28%,#c9a227 58%,#d9a420 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+[data-theme=light] .grad-signature{background-image:linear-gradient(92deg,#6d3fd4 0,#7c3aed 28%,#a87c0a 58%,#b8860b 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+/* Footer brand column focus note fills lower area */
+.foot-brand-focus{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;line-height:1.65;color:var(--muted)}
+.foot-brand-focus b{display:block;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:4px}
+/* CTA saturation deepened violet to cyan */
+.btn-grad{background-image:linear-gradient(92deg,#6d28d9 0,#1d4ed8 52%,#0891b2 100%);color:#fff;box-shadow:0 12px 30px rgba(76,29,149,.42)}
