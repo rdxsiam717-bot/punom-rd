@@ -409,6 +409,20 @@ def main():
     check('footer balanced readable network cycle7',
           '.foot-grid{grid-template-columns:1.25fr .82fr .82fr 1.35fr;gap:32px}' in css
           and 'ul.network b{display:block;font-size:12.5px;font-weight:600;color:var(--text)}' in css)
+    # v0.2.7 responsive width matrix
+    for w in ['2560px','1920px','1440px','1024px','768px','375px','340px']:
+        check(f'responsive breakpoint {w} present', f'@media (min-width:{w})' in css or f'@media (max-width:{w})' in css)
+    check('no fixed height clipping float cards', '.float-card{max-height:none;overflow:visible}' in css)
+    check('hero cards stack below copy at tablet and phone',
+          '.hero-scene{position:static;display:flex;flex-direction:column' in css
+          and '.float-card{position:static;width:min(340px,100%)' in css)
+    check('grids collapse cleanly min width zero',
+          '.pillars>*,.grid-3>*,.approach-grid>*,.foot-grid>*{min-width:0}' in css)
+    check('header collapses nav then search at smallest width',
+          '@media (max-width:1180px){nav.main{display:none}' in css
+          and '#search-btn{display:none}' in css)
+    check('width matrix documented', 'Width matrix' in read('TEST-REPORT.md')
+          and '2560' in read('TEST-REPORT.md'))
     # Domain switch proof on a temp copy
     with tempfile.TemporaryDirectory() as tmp:
         copy_root = os.path.join(tmp, 'site')

@@ -606,3 +606,57 @@ ul.network b{display:block;font-size:12.5px;font-weight:600;color:var(--text)}
 .foot-grid h3{color:var(--gold)}
 @media (max-width:1020px){.foot-grid{grid-template-columns:1fr 1fr}.hero-grid{min-height:780px}}
 @media (max-width:640px){.hero{background-position:72% center}.hero-grid{min-height:860px}.page-visual.pv-photo{min-height:320px}.labs-scene.labs-photo{min-height:340px}}
+/* v0.2.7 responsive width matrix: 320 375 768 1024 1440 1920 2560.
+   No fixed height clips text. No overflow hidden on text containers.
+   Hero cards never overlap hero copy. Header nav collapses cleanly. */
+.float-card{max-height:none;overflow:visible}
+.card,.pillar,.partner,.labs-copy,.hero-copy,.page-hero-copy{overflow:visible;min-width:0}
+.pillars,.grid-3,.grid-2,.approach-grid,.foot-grid,.stats{min-width:0}
+.pillars>*,.grid-3>*,.approach-grid>*,.foot-grid>*{min-width:0}
+img,svg{max-width:100%}
+@media (min-width:2560px){:root{--max:1880px}body{font-size:20px}.hero-grid{min-height:820px}h1.display{font-size:132px}}
+@media (min-width:1920px) and (max-width:2559px){:root{--max:1680px}.hero-grid{min-height:740px}}
+@media (min-width:1440px) and (max-width:1919px){.hero-grid{min-height:680px}.hero-copy{max-width:560px}}
+@media (min-width:1024px) and (max-width:1439px){.hero-copy{max-width:500px}.float-card{width:min(228px,58%)}nav.main a{padding:12px 7px;font-size:14.5px}}
+@media (max-width:1024px){
+.hero-grid{min-height:0;display:block}
+.hero-copy{max-width:640px}
+.hero-scene{position:static;display:flex;flex-direction:column;gap:14px;margin-top:34px;min-height:0}
+.float-card{position:static;width:min(340px,100%);max-width:340px}
+.page-hero-grid{grid-template-columns:1fr}
+.page-visual.pv-photo{width:100%;max-width:none}
+}
+@media (max-width:768px){
+.pillars{grid-template-columns:1fr 1fr}
+.approach-grid,.grid-3{grid-template-columns:1fr 1fr}
+.labs-card{grid-template-columns:1fr}
+.partner{grid-template-columns:1fr}
+.foot-grid{grid-template-columns:1fr 1fr}
+.hero-copy{max-width:100%}
+.badge{white-space:normal;line-height:1.5}
+}
+@media (max-width:640px){
+.pillars,.approach-grid,.grid-3,.grid-2,.stats,.foot-grid{grid-template-columns:1fr}
+ul.network{grid-template-columns:1fr 1fr}
+.hero-grid{min-height:0;padding-top:30px}
+.float-card{width:100%;max-width:none}
+.btn{padding:14px 20px}
+.hero-cta .btn{flex:1 1 auto;justify-content:center}
+}
+@media (max-width:375px){
+.logo{min-width:0}
+.logo-name{font-size:26px}
+.logo-sub{font-size:7px;letter-spacing:.04em}
+.header-in{gap:10px}
+h1.display{font-size:clamp(52px,16vw,64px)}
+h1.page-title{font-size:clamp(40px,13vw,52px)}
+.badge{font-size:11px;letter-spacing:.12em;padding:8px 14px}
+}
+@media (max-width:340px){
+#search-btn{display:none}
+.logo-mark{width:36px;height:36px}
+.icon-btn{width:44px;height:44px}
+.hero-cta .btn{flex:1 1 100%}
+ul.network{grid-template-columns:1fr}
+.labs-chip{left:12px;right:12px}
+}

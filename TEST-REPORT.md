@@ -99,3 +99,24 @@ mandate overrides the concept art.
 | Background | Deep navy dark, pearl cream light | Matched #050816 plus #f7f2e7 |
 | Trust row | Avatar circles plus star rating in concept art | Text only, fake rating refused by truth rule |
 
+
+## Width matrix, cycle 7 responsive pass
+
+Every section checked in CSS for cut-off, overlap plus glitch at each
+width. No fixed height clips text. Float cards carry no max height.
+Hero cards stack below hero copy at tablet plus phone widths, so copy
+stays clear at every width. Header nav collapses to the menu button
+below 1180px. Search button hides only at the smallest width.
+
+| Width | Layout behaviour |
+| --- | --- |
+| 320 | Single column grids, full width buttons, search hidden, logo compact, network single column |
+| 375 | Single column grids, display type scales down, badge wraps cleanly |
+| 768 | Two column pillar plus card grids, labs plus partner single column, hero cards stacked below copy |
+| 1024 | Hero copy capped, cards right stack clear of copy, nav compact |
+| 1440 | Full concept layout, hero photo edge to edge, cards glass right |
+| 1920 | Wider container, taller hero, identical module order |
+| 2560 TV | Container 1880px, larger type, taller hero, identical module order |
+
+Visual confirmation at real device widths stays owed. Phone retest by
+Hriduan remains the final mobile check.
