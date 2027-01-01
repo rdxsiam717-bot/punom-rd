@@ -115,5 +115,5 @@ version query defeats stale CSS plus JS pairing. It cannot defeat stale HTML
 itself. Verify a fresh push by curl first. Wait out the cache window before
 judging rendered HTML in a returning browser profile.
 
-Current release: v0.2.4 fix cycle 4 with asset version v024. Custom domain stays
+Current release: v0.2.5 fix cycle 5 with asset version v025. Custom domain stays
 skipped. Central baseUrl in assets/site-config.js stays the single host switch.

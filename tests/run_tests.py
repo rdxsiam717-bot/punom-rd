@@ -209,8 +209,8 @@ def main():
     asset_refs = []
     for f in FILES:
         asset_refs += re.findall(r'assets/(?:site\.css|site\.js|site-config\.js|favicon\.svg)[^"]*', read(f))
-    check('every asset reference versioned v024',
-          bool(asset_refs) and all(r.endswith('?v=024') for r in asset_refs),
+    check('every asset reference versioned v025',
+          bool(asset_refs) and all(r.endswith('?v=025') for r in asset_refs),
           f'{len(asset_refs)} refs')
     brown = ['#c9930a', '#7d5c14', '#92400e', '#78350f', '#a16207', '#854d0e']
     grad_defs = ' '.join(re.findall(r'linear-gradient\([^)]*\)', css)).lower()
@@ -329,6 +329,29 @@ def main():
           '.foot-grid{grid-template-columns:1.3fr .82fr .82fr 1.62fr}' in css
           and 'ul.network{grid-template-columns:repeat(3,1fr)' in css
           and 'foot-plan' in home and 'Contact details stay Not stated until real.' in home)
+
+    # v0.2.5 fix cycle 5
+    check('subpage heroes detailed motif plus dense network', len(pv_pages) >= 8 and all(
+          'pv-detail' in read(f) and 'pv-net' in read(f) for f in pv_pages), str(pv_pages))
+    check('card dead space reduced link pinned bottom',
+          '.card,.pillar{display:flex;flex-direction:column;padding:24px 24px 18px}' in css
+          and '.card .explore,.pillar .explore{margin-top:auto' in css
+          and 'section.block{padding:clamp(28px,3.6vw,46px) 0}' in css)
+    check('dividers constrained to container',
+          '[data-close-order] .partner::before{content:"";position:absolute;top:0;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px)' in css)
+    check('footer network readable size contrast',
+          'ul.network{grid-template-columns:1fr 1fr;font-size:12.5px' in css
+          and 'opacity:1' in css and 'ul.network b{font-size:12.5px;font-weight:600;color:var(--text)}' in css)
+    check('light tint normalised robotics paler',
+          '[data-theme=light] .pillar.hot{background:linear-gradient(160deg,rgba(237,231,255,.88)' in css)
+    check('light gold gradient deepened amber end',
+          '#0891b2 0,#7c3aed 35%,#d97706 68%,#c2740a 100%' in css)
+    check('partner play icon navy on gold',
+          '.btn-gold .play-ic .ic .g{stroke:#101a38}' in css)
+    check('light hero floor blue violet',
+          '[data-theme=light]{--scene-floor:#aebdf0}' in css)
+    check('planning badge clear of arm joint',
+          '.labs-chip{left:22px;right:auto;bottom:22px}' in css)
     # Domain switch proof on a temp copy
     with tempfile.TemporaryDirectory() as tmp:
         copy_root = os.path.join(tmp, 'site')

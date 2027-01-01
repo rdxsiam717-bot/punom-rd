@@ -407,3 +407,46 @@ ul.network{grid-template-columns:repeat(3,1fr);font-size:11.5px;line-height:1.55
 .logo-sub .logo-ventures{margin-left:.35em;letter-spacing:.05em}
 ul.network{grid-template-columns:1fr 1fr}
 }
+/* v0.2.5 fix cycle 5: browser pass 5 dark 8.6 light 8.1.
+   Subpage heroes enriched in markup. Rules below cover rhythm, dividers,
+   footer readability, light tint balance, gold contrast, play icon,
+   hero floor tint and planning badge clearance. */
+/* 2 Card dead space plus section rhythm */
+.card,.pillar{display:flex;flex-direction:column;padding:24px 24px 18px}
+.card .c-icon,.pillar .p-icon{margin-bottom:14px}
+.card p,.pillar p{margin-bottom:12px}
+.card .explore,.pillar .explore{margin-top:auto;padding-top:6px}
+section.block{padding:clamp(28px,3.6vw,46px) 0}
+.pillars-block{padding-top:clamp(22px,3vw,38px);padding-bottom:clamp(12px,2vw,22px)}
+.grid-3,.grid-2,.pillars,.approach-grid{gap:16px}
+.page-hero{padding:clamp(40px,5vw,72px) 0 clamp(28px,3.4vw,46px)}
+/* 3 Dividers constrained to content container on every page */
+[data-close-order] .partner{border-top:0;position:relative;padding-top:30px}
+[data-close-order] .partner::before{content:"";position:absolute;top:0;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);height:2px;background:var(--cyan);border-radius:2px}
+.close-ventures .partner::before,.close-about .partner::before{background:var(--violet)}
+.close-publications .partner::before,.close-careers .partner::before{background:#f59e0b}
+.close-labs .partner::before,.close-contact .partner::before{background:var(--cyan)}
+/* 4 Footer density plus network readability */
+.foot-grid{grid-template-columns:1.25fr .8fr .8fr 1.5fr;align-items:start;gap:32px}
+.foot-grid h3{color:var(--gold);font-size:12.5px}
+.foot-grid>div:last-child h3{font-size:12.5px;letter-spacing:.22em}
+ul.network{grid-template-columns:1fr 1fr;font-size:12.5px;line-height:1.55;opacity:1;gap:8px 18px;color:var(--muted)}
+ul.network b{font-size:12.5px;font-weight:600;color:var(--text)}
+.foot-grid>div:last-child .foot-note{font-size:13.5px;line-height:1.6;margin-top:14px}
+.foot-note{font-size:14.5px;line-height:1.65}
+/* 5 Light tint strength normalised across sections */
+[data-theme=light] .pillar{background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(221,233,250,.78) 58%,rgba(250,241,221,.78))}
+[data-theme=light] .pillar.hot{background:linear-gradient(160deg,rgba(237,231,255,.88),rgba(224,244,250,.84) 55%,rgba(253,240,211,.84));border-color:rgba(217,119,6,.42)}
+[data-theme=light] .card{background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(221,233,250,.78) 58%,rgba(250,241,221,.78))}
+/* 6 Light gold gradient deepened to rich amber-gold, end stop 3.39 to 1 on ivory */
+[data-theme=light] .grad-text{background:linear-gradient(92deg,#0891b2 0,#7c3aed 35%,#d97706 68%,#c2740a 100%);background-size:100% 100%;-webkit-background-clip:text;background-clip:text}
+/* 7 Partner play icon navy on gold */
+.btn-gold .play-ic{border-color:rgba(16,26,56,.55);color:#101a38}
+.btn-gold .play-ic .ic{stroke:#101a38}
+.btn-gold .play-ic .ic .g{stroke:#101a38}
+/* 8 Light hero floor blue-violet reflective, never sage */
+[data-theme=light]{--scene-floor:#aebdf0}
+/* 9 Planning badge clear of the robotic arm joint */
+.labs-chip{left:22px;right:auto;bottom:22px}
+@media (max-width:1020px){ul.network{grid-template-columns:1fr 1fr}.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.labs-chip{left:12px;bottom:12px}ul.network{grid-template-columns:1fr 1fr}.card,.pillar{padding:22px 20px 16px}}

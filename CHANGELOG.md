@@ -1,5 +1,32 @@
 # Changelog
 
+## v0.2.5 fix cycle 5 — 1 January 2027
+
+Browser pass 5 rated the build 8.6 of 10 dark plus 8.1 of 10 light. Asset
+version bumps to v025. Push authorised for this update only. Custom domain
+stays skipped. Central baseUrl stays. Drive upload stays unauthorised.
+
+- All eight subpage hero visuals gain detailed motif scenes matching home
+  depth: chip die with pins, flask liquid with bubbles, rocket panel detail
+  with satellite, publication pages with chart plus seal, globe landmasses
+  with orbit, envelope with chat bubbles, briefcase with clock. A denser
+  network layer plus orbit rings fills the large empty circles.
+- Card interior dead space closes. Cards become flex columns with reduced
+  padding plus the explore link pinned to the bottom. Section spacing
+  tightens further without crowding.
+- Closing dividers constrain to the content container on every page through
+  an inset pseudo element. No rule extends past the container edge.
+- Footer network text rises to 12.5px at full opacity with muted body plus
+  text colour names. Column balance evens across the footer grid.
+- Light tint strength normalises. The Robotics card pales to match the
+  approach cards in the same tint family.
+- Light gold gradient deepens to rich amber-gold. The end stop measures
+  3.39 to 1 on ivory at display size, clearing the 3 to 1 large text target
+  while still reading gold.
+- Partner play icon turns navy on the gold button.
+- Light hero floor turns blue-violet reflective. The sage tone is gone.
+- Planning badge offsets to the left, clear of the robotic arm joint.
+
 ## v0.2.4 fix cycle 4 — 1 January 2027
 
 Browser pass 4 rated the current build 8 of 10 dark plus 7 of 10 light with the
