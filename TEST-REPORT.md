@@ -1,7 +1,25 @@
-# Test report — Punom website v0.2.2 fix cycle 2
+# Test report — Punom website v0.2.3 fix cycle 3
 
 Date: 1 January 2027. Command: `python3 tests/run_tests.py`.
-Result: 1321 passed, 0 failed. Site weight 368846 bytes against a 500 KB budget.
+Result recorded after the final run below in the release report. Site weight
+stays under the 500 KB budget.
+
+## Stale cache items proven correct in live HTML
+
+Browser pass 3 reported three items that live HTML already carried correctly.
+Curl plus grep evidence before this fix cycle:
+
+- Home pillar order: section head at line 107, heading at line 108, filter chips
+  at line 109, pillar cards at line 116. Heading precedes cards in live HTML.
+- Research page visual: page-visual element present at line 43 of live research
+  HTML with its network motif SVG.
+- Research closing order: data-close-order partner-labs-stats at line 45, partner
+  module at lines 45 to 49, labs module at line 52. Partner precedes labs there.
+
+GitHub Pages HTML cache runs about 10 minutes. Response headers cannot be
+controlled from this repository. A returning browser profile can render stale
+HTML inside that window while curl reads the new file. Asset version v023
+defeats stale CSS plus JS pairing. It cannot defeat stale HTML itself.
 
 ## Coverage
 
@@ -11,42 +29,29 @@ Result: 1321 passed, 0 failed. Site weight 368846 bytes against a 500 KB budget.
 - Every internal link resolves at root mount. Every relative link stays contained
   under the project subpath mount.
 - Home concept module order asserted from badge through partner enquiry.
-- Filter chips, pillar categories, hero scene plus labs scene presence asserted.
 - Truth guardrails asserted: planning stage, planned shares, contact Not stated,
   local-only form, honestly empty publications, Foundation independence.
-- Comma rule scan across shipped HTML, CSS, JS, XML, text, SVG, Markdown plus
-  Python files: zero violations.
-- Contrast pairs measured: dark text 17.40, dark muted 9.32, dark gold 11.78,
-  light text 16.00, light muted 6.60, light gold 5.17, white on violet 6.34.
-  Every pair clears 4.5 to 1.
-- Central base URL checks: canonical, Open Graph, JSON-LD, sitemap plus robots all
-  match the one config value. Page bodies carry zero hard-coded host links.
-- Self-sufficient SVG layer asserted: every SVG carries width, height, fill plus
-  stroke in markup. Every icon carries fill none with stroke currentColor. Arrow
-  icons are 16px in markup. Every gradient stop carries stop-color.
+- Comma rule scan across shipped files: zero violations.
+- Contrast pairs measured in both themes. Navy text on solid gold measures
+  10.55 to 1. Every asserted pair clears 4.5 to 1.
+- Central base URL checks plus domain switch proof on a temporary copy. Real
+  config stays untouched. Custom domain stays skipped.
+- Self-sufficient SVG layer asserted. Every icon shape now carries explicit fill
+  none. Filled icon shape count asserts at zero.
 - Asset versioning asserted: every stylesheet, script plus favicon reference ends
-  with the v022 version query.
-- Gradient purity asserted: no brown hex in any gradient definition. Light stops
-  are cyan, violet plus saturated amber gold.
-- Closing order variety, labs light panel token, subordinate network footer,
-  capped floating card plus fixed partner pill height asserted.
-- Domain switch proof: a temporary copy with a sample domain in config plus the
-  apply script updates canonical, Open Graph, JSON-LD, sitemap plus robots
-  consistently. Body links stay relative. Real config stays untouched.
+  with the v023 version query.
+- Fix cycle 3 asserted: compact translucent floating cards at far right, gradient
+  glass volumes, clipped chip circuit grid with bevel plus attached pins, enlarged
+  robot arm, saturated light windows, gold final quarter gradient stops with no
+  brown family hex, solid gold secondary buttons with navy text, wide logo lockup
+  with single line subtitle, glass header buttons at 44px with 20px icons, gradient
+  labs monitor screens with detail layer, subordinate footer network column plus
+  shortened charity paragraph.
 
 ## Open visual gate
 
 Headless browser capture in the build environment refused to start in earlier
 checks. No screenshots were faked. A real browser visual pass in both themes at
-mobile, tablet, laptop, PC plus TV widths remains owed after deployment.
-
-## v0.2.1 fix cycle evidence
-
-- Module order test now proves heading plus filter precede pillar cards.
-- Zero emoji or stock glyph entities across all pages. Line icons on every page.
-- Home carries no active nav item. Subpage active states stay correct.
-- Per-page hero visuals plus varied closing emphasis verified by tests.
-- Compact two-column network footer verified by tests.
-- Contrast pairs all at least 4.5 to 1 in both themes.
-- Mobile width cannot be screenshot-verified in this VM. CSS breakpoints at
-  1180px, 1020px plus 640px are checked by tests only. Phone retest still owed.
+mobile, tablet, laptop, PC plus TV widths remains owed after deployment. Phone
+retest still owed. Judge rendered HTML only after the Pages cache window passes
+or in a fresh browser profile.

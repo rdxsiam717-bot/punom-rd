@@ -82,7 +82,7 @@ def main():
         check(f'route {route} body has zero github.io links', 'github.io' not in body)
         check(f'route {route} theme toggle', 'id="theme-toggle"' in html)
         check(f'route {route} skip link', 'Skip to content' in html)
-        check(f'route {route} logo wordmark two lines', 'RESEARCH AND DEVELOPMENT' in html and 'display:block;white-space:nowrap' in html)
+        check(f'route {route} logo wordmark present', 'RESEARCH AND DEVELOPMENT' in html and 'VENTURES' in html)
         check(f'route {route} partner pill', 'Partner with us' in html)
         check(f'route {route} no root-relative refs', not re.search(r'(?:href|src)="/', html))
         check(f'route {route} no html links', not re.search(r'href="[^"]*\.html"', html))
@@ -172,7 +172,7 @@ def main():
     check('network footer compact list', '<ul class="network">' in home and home.count('<li><b>') >= 13)
     check('stats label clean', 'Stage &mdash; planning' not in alltext)
     for token in ['backdrop-filter:blur(18px)','scroll-margin-top:96px','ul.network','page-hero-grid',
-                   '#0891b2,#7c3aed 48%,#f59e0b','.float-card{width:min(248px']:
+                   'backdrop-filter:blur(16px)','.float-card{width:min(228px,58%)']:
         check(f'css fix token {token}', token in css)
     js = read('assets/site.js')
     for token in ['punom-theme', 'data-filter', 'enquiry-form', 'mobile-nav', 'search-input',
@@ -209,15 +209,15 @@ def main():
     asset_refs = []
     for f in FILES:
         asset_refs += re.findall(r'assets/(?:site\.css|site\.js|site-config\.js|favicon\.svg)[^"]*', read(f))
-    check('every asset reference versioned v022',
-          bool(asset_refs) and all(r.endswith('?v=022') for r in asset_refs),
+    check('every asset reference versioned v023',
+          bool(asset_refs) and all(r.endswith('?v=023') for r in asset_refs),
           f'{len(asset_refs)} refs')
     brown = ['#c9930a', '#7d5c14', '#92400e', '#78350f', '#a16207', '#854d0e']
     grad_defs = ' '.join(re.findall(r'linear-gradient\([^)]*\)', css)).lower()
     check('no brown hex in gradient definitions',
           not any(b in grad_defs for b in brown))
     check('light gradient saturated stops',
-          '#0891b2,#7c3aed 48%,#f59e0b' in css)
+          '#0891b2 0,#7c3aed 45%,#eab308 78%,#facc15 100%' in css)
     orders = set()
     for n in ['research','labs','ventures','prototypes','publications','careers','about','contact']:
         mm = re.search(r'data-close-order="([^"]+)"', read(f'{n}/index.html'))
@@ -226,9 +226,65 @@ def main():
     check('labs scene light panel token',
           '[data-theme=light] .labs-scene{background:linear-gradient(140deg,#8fbde9,#d9c8f2)}' in css)
     check('network footer subordinate',
-          'ul.network{font-size:11.5px' in css and 'opacity:.7' in css)
-    check('float card capped', '.float-card{max-height:158px;overflow:hidden}' in css)
+          'ul.network{font-size:11px' in css and 'opacity:.62' in css)
+    check('float card capped', '.float-card{width:min(228px,58%);max-width:228px' in css and 'max-height:104px' in css)
     check('partner pill fixed height', '.btn-head{height:46px;min-height:46px' in css)
+
+    # v0.2.3 fix cycle 3
+    check('grad gold final quarter dark',
+          '#22d3ee 0,#8b5cf6 45%,#f5c542 78%,#ffd970 100%' in css)
+    check('grad gold final quarter light',
+          '#0891b2 0,#7c3aed 45%,#eab308 78%,#facc15 100%' in css)
+    grad_all = ' '.join(re.findall(r'\.grad-text\{[^}]*\}', css)).lower()
+    check('grad stops carry no brown family hex',
+          not any(b in grad_all for b in ['#8a6108', '#b45309', '#92400e', '#78350f', '#a16207', '#854d0e', '#c9930a']))
+    check('secondary gold button navy text',
+          '.btn-gold{background:linear-gradient(92deg,#f5c542,#ffd970);color:#101a38' in css)
+    navy_gold = contrast('#101a38', '#f5c542')
+    print(f'contrast navy on gold: {navy_gold:.2f}:1')
+    check('contrast navy on gold at least 4.5', navy_gold >= 4.5, f'{navy_gold:.2f}')
+    check('float cards compact translucent far right',
+          'right:10px;padding:12px 14px' in css and 'rgba(24,38,88,.62)' in css
+          and 'rgba(14,22,54,.55)' in css and 'backdrop-filter:blur(16px)' in css)
+    check('hero glass gradient volumes', 'url(#glassg)' in home and 'url(#glassside)' in home
+          and 'url(#glassroof)' in home)
+    check('chip circuit grid clipped bevel glow',
+          'chipclip' in home and 'rgba(255,255,255,.55)' in home)
+    check('chip pins attached thick', home.count('sc-pin') >= 5 and 'y1="544"' in home)
+    check('robot arm enlarged front left', 'transform="translate(-26,26) scale(1.13)"' in home)
+    check('light windows saturated', '[data-theme=light] .sc-win-g{fill:#f59e0b;opacity:.96}' in css
+          and '[data-theme=light] .sc-win-c{fill:#06b6d4;opacity:.96}' in css
+          and '[data-theme=light] .sc-win-v{fill:#8b5cf6;opacity:.96}' in css)
+    icon_shapes = []
+    for f in FILES:
+        for svg in re.findall(r'<svg class="ic[^"]*"[^>]*>(.*?)</svg>', read(f), re.S):
+            icon_shapes += re.findall(r'<(?:path|circle|rect|polygon|line|polyline)\b[^>]*/>', svg)
+    filled_icons = [t for t in icon_shapes
+                    if 'fill="' in t and 'fill="none"' not in t]
+    check('every icon shape outline only', bool(icon_shapes) and not filled_icons,
+          f'{len(icon_shapes)} shapes, filled {filled_icons[:3]}')
+    check('icon css forces fill none', '.ic *{fill:none!important}' in css)
+    check('logo lockup wide single line subtitle',
+          '.logo{min-width:286px}' in css
+          and '.logo-sub{font-size:10px;letter-spacing:.12em;line-height:1.3;white-space:nowrap' in css
+          and '.logo-sub span{display:inline;white-space:nowrap}' in css)
+    check('header icon buttons glass chrome 44px',
+          '.icon-btn{width:44px;height:44px;min-width:44px;border:1px solid var(--border);background:var(--surface2)' in css
+          and '.icon-btn .ic{width:20px;height:20px}' in css)
+    labs_pages = [f for f in FILES if 'labs-scene' in read(f)]
+    check('labs monitors gradient screens', bool(labs_pages) and all(
+          'class="sc-monitor"' in read(f) and 'id="mong"' in read(f) and 'id="mongl"' in read(f)
+          and 'sc-monitor-detail' in read(f) for f in labs_pages), str(labs_pages))
+    check('monitor light theme lighter gradient',
+          '[data-theme=light] .sc-monitor{fill:url(#mongl)}' in css)
+    check('footer network subordinate columns',
+          '.foot-grid{grid-template-columns:1.5fr .75fr .75fr .95fr}' in css
+          and 'ul.network b{font-weight:500' in css)
+    check('charity paragraph shortened',
+          'independent charity connected through Omor Consortium only.' in home
+          and 'Punom holds no direct link' not in alltext)
+    check('pages cache documented', 'about 10 minutes' in read('README.md')
+          and 'about 10 minutes' in read('TEST-REPORT.md'))
     # Domain switch proof on a temp copy
     with tempfile.TemporaryDirectory() as tmp:
         copy_root = os.path.join(tmp, 'site')

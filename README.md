@@ -104,3 +104,16 @@ independence is stated in the footer with connection through Omor Consortium onl
 
 Performance budget: under 500 KB total site weight. Current weight is recorded in
 TEST-REPORT.md.
+
+## GitHub Pages cache honesty note
+
+GitHub Pages serves HTML with a cache lifetime of about 10 minutes. Response
+headers on Pages cannot be controlled from this repository. A browser profile
+can therefore show stale HTML briefly after a push while curl already reads the
+new file. Asset references carry a version query that bumps each release. That
+version query defeats stale CSS plus JS pairing. It cannot defeat stale HTML
+itself. Verify a fresh push by curl first. Wait out the cache window before
+judging rendered HTML in a returning browser profile.
+
+Current release: v0.2.3 fix cycle 3 with asset version v023. Custom domain stays
+skipped. Central baseUrl in assets/site-config.js stays the single host switch.

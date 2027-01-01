@@ -1,5 +1,39 @@
 # Changelog
 
+## v0.2.3 fix cycle 3 — 1 January 2027
+
+Browser pass 3 rated v0.2.2 rendered 6 of 10 dark plus 5.5 of 10 light. Three
+reported items were stale cached HTML in the browser profile. Live HTML already
+carried pillar heading before pillar cards, the research page visual plus varied
+closing order with partner before labs on research. Those items were verified by
+curl plus grep against live HTML. They were not chased as defects. GitHub Pages
+HTML cache runs about 10 minutes with no header control from the repository.
+Asset version bumps to v023 for this release. Push authorised for this update
+only. Custom domain stays skipped. Central baseUrl stays.
+
+- Floating cards shrink to 228px maximum with compact padding, true translucency
+  at 0.55 to 0.62 alpha, backdrop blur plus far right placement. Robot arm grows
+  by scale transform in the front left clear zone. Chip stays readable.
+- Hero glass volumes take gradient fills. Chip gains clipped circuit grid, bevel
+  highlight, glow plus attached thick pins. Light theme windows turn saturated
+  gold, cyan plus violet at 0.96 opacity with stronger building tint.
+- Gradient italics end in gold across the final quarter: cyan at 0, violet at
+  45 percent, gold from 78 to 100 percent in both themes. Light gold stays
+  saturated yellow gold with no brown family stop. Secondary gold buttons turn
+  solid gold with dark navy text at 10.55 to 1 contrast.
+- Every icon shape carries explicit fill none. CSS forces fill none inside icons.
+  One duotone stroke palette remains: violet, cyan plus gold.
+- Wordmark lockup widens to 286px minimum. Subtitle sits on one line at 10px
+  with tracked spacing plus nowrap control. Mobile keeps two short lines.
+- Search plus theme buttons gain visible glass chrome at rest, 44px targets plus
+  20px icons.
+- Labs monitors take navy to violet gradient screens in dark theme plus lighter
+  gradient screens in light theme. Detailed circuit grid, waveform, bars plus
+  traces sit inside both monitors.
+- Footer network column narrows, shrinks, mutes plus drops to normal weight.
+  Charity paragraph shortens to one sentence. Punom columns read primary.
+- Tests assert each fix above plus cache documentation. Comma rule stays zero.
+
 ## v0.2.2 fix cycle 2 — 1 January 2027
 
 Second browser pass rated v0.2.1 rendered 3.5 of 10 dark plus 3 of 10 light from a
