@@ -740,3 +740,39 @@ ul.network b{display:inline;font-size:11.5px;font-weight:500;color:var(--muted)}
 .page-visual.pv-photo{border:1px solid rgba(201,162,39,.55);box-shadow:0 0 0 1px rgba(201,162,39,.22),0 24px 56px rgba(1,4,18,.42)}
 [data-theme=light] .page-visual.pv-photo{filter:brightness(1.06) saturate(1.08);box-shadow:0 0 0 1px rgba(201,124,10,.28),0 24px 52px rgba(120,90,20,.26)}
 .labs-scene.labs-photo{border:1px solid rgba(201,162,39,.45)}
+
+/* v0.3.0 fix cycle 10 final polish: Prove gold period, footer contrast,
+   light hero tint, softened light photos, warm filter, warm body text,
+   gold navy small accents, version label. */
+/* 1 Prove gradient violet to gold with gold from 55 percent, no magenta */
+.grad-signature{background:linear-gradient(92deg,#8b5cf6 0,#7c3aed 30%,#f5c542 55%,#ffd970 100%);-webkit-background-clip:text;background-clip:text}
+[data-theme=light] .grad-signature{background:linear-gradient(92deg,#6d3fd4 0,#7c3aed 30%,#d97706 55%,#b8860b 100%);-webkit-background-clip:text;background-clip:text}
+/* 2 Footer network readable size plus contrast both themes */
+ul.network{font-size:12.5px;line-height:1.6;gap:8px 18px;opacity:1;color:#c3cbe6}
+ul.network b{display:inline;font-size:12.5px;font-weight:600;color:#f4f1e8}
+[data-theme=light] ul.network{color:#3d4a70}
+[data-theme=light] ul.network b{color:#101a38}
+.foot-principles{margin-top:14px;line-height:1.7}
+.foot-principles a{display:inline;min-height:0;font-size:14px;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.foot-version{font-size:12px;letter-spacing:.08em;color:var(--faint);border:1px solid var(--border);border-radius:999px;padding:3px 10px}
+/* 3 Light hero left sky violet tint, floating cards stronger */
+[data-theme=light] .hero::after{background:radial-gradient(760px 520px at 12% 18%,rgba(167,139,250,.34),transparent 62%),linear-gradient(90deg,rgba(224,232,250,.96) 0,rgba(226,234,250,.88) 38%,rgba(232,238,252,.36) 62%,rgba(247,242,231,0) 82%),linear-gradient(0deg,#f7f2e7 0,transparent 24%)}
+[data-theme=light] .float-card{background:linear-gradient(150deg,rgba(255,253,246,.92),rgba(243,232,205,.84))}
+/* 4 Light subpage photos softened with stronger gold frame */
+[data-theme=light] .page-visual.pv-photo{filter:brightness(1.12) saturate(.82) contrast(.96);border:2px solid rgba(168,124,10,.65);box-shadow:0 0 0 1px rgba(168,124,10,.30),0 24px 52px rgba(120,90,20,.26)}
+[data-theme=light] .labs-scene.labs-photo{filter:brightness(1.08) saturate(.86);border:2px solid rgba(168,124,10,.55)}
+/* 5 Filter pill warm ivory gold in light */
+[data-theme=light] .chips{background:linear-gradient(92deg,#fffdf6,#f7ecd2);border:1px solid rgba(168,124,10,.45)}
+[data-theme=light] .chips button{color:#54493a}
+[data-theme=light] .chips button[aria-pressed=true]{background:linear-gradient(92deg,#101a38,#26355c);color:#f5c542}
+/* 6 Light body text warm navy grey */
+[data-theme=light]{--muted:#54493a;--faint:#6b5d49}
+/* 7 Small accents gold navy duotone, primary CTA violet cyan stays */
+.dots i:nth-child(1){background:#c9a227}
+.dots i:nth-child(2){background:#101a38;box-shadow:inset 0 0 0 2px #c9a227}
+.dots i:nth-child(3){background:#f5c542}
+.ic .a,.icon-btn .ic .a{stroke:#c9a227}
+[data-theme=light] .ic .a,[data-theme=light] .icon-btn .ic .a{stroke:#8a6d1f}
+.trust-avatars i{background:linear-gradient(135deg,#101a38,#c9a227)}
+.trust-avatars i:nth-child(2){background:linear-gradient(135deg,#c9a227,#f5c542)}
+[data-close-order] .partner::before{background:linear-gradient(90deg,transparent,#c9a227,transparent)}

@@ -1,4 +1,4 @@
-# Test report — Punom website v0.2.9 fix cycle 9
+# Test report — Punom website v0.3.0 fix cycle 10 final polish
 
 Date: 2 January 2027. Command: `python3 tests/run_tests.py`.
 Result recorded after the final run below in the release report. Site weight
@@ -18,10 +18,17 @@ Curl plus grep evidence before this fix cycle:
 
 GitHub Pages HTML cache runs about 10 minutes. Response headers cannot be
 controlled from this repository. A returning browser profile can render stale
-HTML inside that window while curl reads the new file. Asset version v026
+HTML inside that window while curl reads the new file. Asset version v030
 defeats stale CSS plus JS pairing. It cannot defeat stale HTML itself.
 
 ## Coverage
+
+- Fix cycle 10 asserted: Prove gradient gold from 55 percent with no
+  magenta in both themes, footer network 12.5px with readable contrast
+  colours both themes, principles links plus v0.3.0 label in every footer,
+  light hero sky violet tint, stronger light floating cards, softened
+  light photos with stronger gold frame, warm ivory gold filter pill,
+  warm navy grey light body text, gold navy dots, asset version v030.
 
 - Fix cycle 9 asserted: gold to ivory gradient dark, amber gold light,
   Prove violet gold signature home only, gold hairline card strips,

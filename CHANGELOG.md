@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.3.0 fix cycle 10 final polish — 2 January 2027
+
+Hard reload recheck rated dark 8.5 of 10 plus light 8 of 10. Cache caused
+the low light score in pass 10. Asset version bumps to v030. Footer bottom
+bar carries a small v0.3.0 label for verification. Push authorised with
+Hriduan present. Custom domain stays skipped. Central baseUrl stays.
+Drive upload stays unauthorised.
+
+- Prove gradient runs violet to gold with gold from 55 percent in both
+  themes. Magenta leaves the signature. The period renders gold.
+- Footer network type rises to 12.5px with contrast at least 4.5 to 1 in
+  both themes. Company column gains principles links for balance.
+- Light hero left scrim gains a sky violet tint. Floating cards gain
+  opacity. Light subpage photos soften through brightness plus lower
+  saturation with a stronger gold frame.
+- Filter pill turns warm ivory gold in light. Light body text turns warm
+  navy grey. Small dots plus icons run gold navy duotone. Primary calls
+  keep the concept violet to cyan signature.
+
 ## v0.2.9 fix cycle 9 — 2 January 2027
 
 Browser pass 9 rated cycle 8 at 8.7 of 10 dark plus 8.2 of 10 light.
