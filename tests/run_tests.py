@@ -82,7 +82,7 @@ def main():
         check(f'route {route} body has zero github.io links', 'github.io' not in body)
         check(f'route {route} theme toggle', 'id="theme-toggle"' in html)
         check(f'route {route} skip link', 'Skip to content' in html)
-        check(f'route {route} logo wordmark two lines', '<span>RESEARCH AND DEVELOPMENT</span><span>VENTURES</span>' in html)
+        check(f'route {route} logo wordmark two lines', 'RESEARCH AND DEVELOPMENT' in html and 'display:block;white-space:nowrap' in html)
         check(f'route {route} partner pill', 'Partner with us' in html)
         check(f'route {route} no root-relative refs', not re.search(r'(?:href|src)="/', html))
         check(f'route {route} no html links', not re.search(r'href="[^"]*\.html"', html))
@@ -172,7 +172,7 @@ def main():
     check('network footer compact list', '<ul class="network">' in home and home.count('<li><b>') >= 13)
     check('stats label clean', 'Stage &mdash; planning' not in alltext)
     for token in ['backdrop-filter:blur(18px)','scroll-margin-top:96px','ul.network','page-hero-grid',
-                   '#0891b2,#7c3aed 52%,#c9930a','.float-card{width:min(248px']:
+                   '#0891b2,#7c3aed 48%,#f59e0b','.float-card{width:min(248px']:
         check(f'css fix token {token}', token in css)
     js = read('assets/site.js')
     for token in ['punom-theme', 'data-filter', 'enquiry-form', 'mobile-nav', 'search-input',
@@ -180,12 +180,55 @@ def main():
         check(f'js has {token}', token in js)
     pairs = [('#f4f1e8', '#050a1e', 'dark text'), ('#a9b2cf', '#050a1e', 'dark muted'),
              ('#e8c476', '#050a1e', 'dark gold'), ('#101a38', '#faf7f0', 'light text'),
-             ('#4c5878', '#faf7f0', 'light muted'), ('#7d5c14', '#faf7f0', 'light gold'),
+             ('#4c5878', '#faf7f0', 'light muted'), ('#8a6108', '#faf7f0', 'light gold'),
              ('#ffffff', '#6d3fd4', 'white on violet')]
     for fg, bg, name in pairs:
         ratio = contrast(fg, bg)
         print(f'contrast {name}: {ratio:.2f}:1')
         check(f'contrast {name} at least 4.5', ratio >= 4.5, f'{ratio:.2f}')
+
+    # v0.2.2 self-sufficient SVG layer plus asset versioning
+    svg_tags = []
+    for f in FILES:
+        svg_tags += re.findall(r'<svg[^>]*>', read(f))
+    check('every svg has width and height',
+          all('width="' in s and 'height="' in s for s in svg_tags), f'{len(svg_tags)} svgs')
+    check('every svg has fill and stroke attributes',
+          all('fill="' in s and 'stroke="' in s for s in svg_tags))
+    icon_tags = [s for s in svg_tags if 'class="ic' in s]
+    check('every icon svg self-sufficient',
+          all('fill="none"' in s and 'stroke="currentColor"' in s and 'stroke-width="' in s
+              for s in icon_tags), f'{len(icon_tags)} icons')
+    check('arrow icons fixed 16px in markup',
+          all('width="16" height="16"' in s for s in svg_tags if 'ic-arrow' in s))
+    scene_stops = []
+    for f in FILES:
+        scene_stops += re.findall(r'<stop[^>]*>', read(f))
+    check('every gradient stop has stop-color',
+          all('stop-color="' in s for s in scene_stops), f'{len(scene_stops)} stops')
+    asset_refs = []
+    for f in FILES:
+        asset_refs += re.findall(r'assets/(?:site\.css|site\.js|site-config\.js|favicon\.svg)[^"]*', read(f))
+    check('every asset reference versioned v022',
+          bool(asset_refs) and all(r.endswith('?v=022') for r in asset_refs),
+          f'{len(asset_refs)} refs')
+    brown = ['#c9930a', '#7d5c14', '#92400e', '#78350f', '#a16207', '#854d0e']
+    grad_defs = ' '.join(re.findall(r'linear-gradient\([^)]*\)', css)).lower()
+    check('no brown hex in gradient definitions',
+          not any(b in grad_defs for b in brown))
+    check('light gradient saturated stops',
+          '#0891b2,#7c3aed 48%,#f59e0b' in css)
+    orders = set()
+    for n in ['research','labs','ventures','prototypes','publications','careers','about','contact']:
+        mm = re.search(r'data-close-order="([^"]+)"', read(f'{n}/index.html'))
+        if mm: orders.add(mm.group(1))
+    check('closing order genuinely varies per page', len(orders) >= 5, str(sorted(orders)))
+    check('labs scene light panel token',
+          '[data-theme=light] .labs-scene{background:linear-gradient(140deg,#8fbde9,#d9c8f2)}' in css)
+    check('network footer subordinate',
+          'ul.network{font-size:11.5px' in css and 'opacity:.7' in css)
+    check('float card capped', '.float-card{max-height:158px;overflow:hidden}' in css)
+    check('partner pill fixed height', '.btn-head{height:46px;min-height:46px' in css)
     # Domain switch proof on a temp copy
     with tempfile.TemporaryDirectory() as tmp:
         copy_root = os.path.join(tmp, 'site')

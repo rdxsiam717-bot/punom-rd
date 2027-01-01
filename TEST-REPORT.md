@@ -1,7 +1,7 @@
-# Test report — Punom website v0.2.1 visual fix cycle
+# Test report — Punom website v0.2.2 fix cycle 2
 
 Date: 1 January 2027. Command: `python3 tests/run_tests.py`.
-Result: 1308 passed, 0 failed. Site weight 293058 bytes against a 500 KB budget.
+Result: 1321 passed, 0 failed. Site weight 368846 bytes against a 500 KB budget.
 
 ## Coverage
 
@@ -17,10 +17,19 @@ Result: 1308 passed, 0 failed. Site weight 293058 bytes against a 500 KB budget.
 - Comma rule scan across shipped HTML, CSS, JS, XML, text, SVG, Markdown plus
   Python files: zero violations.
 - Contrast pairs measured: dark text 17.40, dark muted 9.32, dark gold 11.78,
-  light text 16.00, light muted 6.60, light gold 5.75, white on violet 6.34.
+  light text 16.00, light muted 6.60, light gold 5.17, white on violet 6.34.
   Every pair clears 4.5 to 1.
 - Central base URL checks: canonical, Open Graph, JSON-LD, sitemap plus robots all
   match the one config value. Page bodies carry zero hard-coded host links.
+- Self-sufficient SVG layer asserted: every SVG carries width, height, fill plus
+  stroke in markup. Every icon carries fill none with stroke currentColor. Arrow
+  icons are 16px in markup. Every gradient stop carries stop-color.
+- Asset versioning asserted: every stylesheet, script plus favicon reference ends
+  with the v022 version query.
+- Gradient purity asserted: no brown hex in any gradient definition. Light stops
+  are cyan, violet plus saturated amber gold.
+- Closing order variety, labs light panel token, subordinate network footer,
+  capped floating card plus fixed partner pill height asserted.
 - Domain switch proof: a temporary copy with a sample domain in config plus the
   apply script updates canonical, Open Graph, JSON-LD, sitemap plus robots
   consistently. Body links stay relative. Real config stays untouched.

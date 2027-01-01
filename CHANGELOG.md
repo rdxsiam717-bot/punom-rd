@@ -1,5 +1,32 @@
 # Changelog
 
+## v0.2.2 fix cycle 2 — 1 January 2027
+
+Second browser pass rated v0.2.1 rendered 3.5 of 10 dark plus 3 of 10 light from a
+broken SVG layer. Root cause was both halves together: asset references carried no
+version so returning visitors could pair new HTML with stale CSS, plus every inline
+SVG depended entirely on external CSS classes for size, fill plus stroke. Without
+that exact CSS, icons rendered as giant solid black shapes plus scene gradient
+stops defaulted black. This fix update was authorised for push plus Pages
+verification only. Custom domain stays skipped.
+
+- Every asset reference versioned v022 across all HTML. Bump each release.
+- Every inline SVG self-sufficient in markup: width, height, fill plus stroke.
+  Icons carry fill none with stroke currentColor. Arrows fixed at 16px in markup.
+- Scene shapes plus every gradient stop carry presentation attributes. Theme CSS
+  refines per theme as second layer only.
+- Floating card height capped. Wordmark lines carry inline block spacing with
+  larger readable type.
+- Light gradient stops now cyan, violet plus saturated amber gold. No brown hex
+  remains in any gradient definition.
+- Closing order genuinely varies per subpage across labs, stats plus partner
+  modules. Network footer smaller, muted plus subordinate.
+- Labs scene panel carries explicit light plus dark background tokens. Partner
+  pill fixed at 46px height inside a consistent 84px header.
+- Tests assert SVG sizing, fill plus stroke, asset versioning, gradient purity,
+  closing order variety, labs panel token, footer subordination plus card cap.
+  Comma rule stays zero.
+
 ## v0.2.1 visual fix cycle — 1 January 2027
 
 Real-browser visual pass rated the v0.2.0 live site 6.5 of 10 dark plus 6 of 10

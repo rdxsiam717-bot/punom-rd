@@ -1,6 +1,6 @@
 # Punom Research And Development Ventures website
 
-Version v0.2.1 visual fix cycle on the v0.2.0 rebuild. Rebuilt from scratch on 1 January 2027 to match the approved
+Version v0.2.2 fix cycle 2 on the v0.2.0 rebuild. Rebuilt from scratch on 1 January 2027 to match the approved
 Cinematic Scholar concept after Hriduan judged the v0.1.0 live site a mismatch.
 Push plus GitHub Pages verification for this rebuild update were authorised in the
 rebuild dispatch. Custom domain connection stays skipped until Hriduan is ready.
@@ -24,6 +24,18 @@ Routes with clean trailing slash URLs: home, research, labs, ventures, prototype
 publications, careers, about, contact. Custom 404 uses the same design system.
 Internal links stay clean with relative paths so the GitHub Pages project subpath
 works today with a future root domain tomorrow.
+
+## Asset versioning plus self-sufficient SVG
+
+Every asset reference carries a version query. Current release uses v022 on the
+stylesheet, both scripts plus the favicon. Bump the version on every release so a
+returning visitor never pairs new HTML with stale cached CSS. Every inline SVG is
+self-sufficient: width plus height plus fill plus stroke attributes live in the
+markup. Icon SVGs carry fill none with stroke currentColor in markup. Scene shapes
+plus gradient stops carry presentation attributes in markup. Theme CSS refines
+these values per theme as a second layer only. Correct rendering never depends on
+external CSS arriving. Tests assert every SVG is sized with fill plus stroke, every
+asset reference is versioned, plus no brown hex sits in gradient definitions.
 
 ## Truth guardrails
 
