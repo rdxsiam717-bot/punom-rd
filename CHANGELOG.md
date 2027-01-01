@@ -21,6 +21,13 @@ stays skipped. Central baseUrl stays. Drive upload stays unauthorised.
 - Footer network lightens: type rises to 13px, names drop to medium weight
   in muted tone, spacing opens, column balance evens against Explore plus
   Company.
+- Concept match pass: hero scene turns full bleed behind copy, tiles move
+  above the pillars heading in concept order, Partner hero button returns
+  to outline, Join plus Start take violet to gold gradients, labs chip
+  returns bottom right, stats lose band borders, partner summary loses
+  card chrome, backgrounds match navy plus pearl. Module comparison table
+  recorded in README plus TEST-REPORT. Concept star rating stays refused
+  by the truth rule. Network footer stays by programme mandate.
 - Light hero scene calms toward pearl, sky plus violet with gold accents.
   Windows stay saturated. Cards stay tinted. Scholar calm returns against
   the cream page.

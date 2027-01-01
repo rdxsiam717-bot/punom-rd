@@ -304,8 +304,8 @@ def main():
     check('pv motif thinner saturated gold ring',
           '.pv-motif{stroke-width:4.5}' in css
           and '[data-theme=light] .pv-motif .g{stroke:#f59e0b}' in css)
-    check('partner secondary gold filled explore outline kept',
-          '<a class="btn btn-gold" href="contact/"><span class="play-ic"' in home
+    check('partner secondary outline explore outline kept concept',
+          '<a class="btn btn-outline" href="contact/"><span class="play-ic"' in home
           and 'btn btn-outline" href="research/">Explore research' in home
           and '.btn-outline{background:rgba(245,197,66,.07)' in css)
     check('light scene deepened tokens',
@@ -377,6 +377,20 @@ def main():
           '--scene-sky1:#b9d3ef;--scene-sky2:#ded1f2' in css
           and '[data-theme=light] .scene-frame{background:linear-gradient(140deg,#c3d9f2,#e2d6f4)}' in css
           and '[data-theme=light] .sc-win-g{fill:#f59e0b;opacity:.96}' in css)
+
+    check('concept hero full bleed scene copy over panel',
+          'class="hero-copy"' in home and '.hero-scene{position:absolute;inset:0' in css
+          and '.scene-frame{border-radius:0;border:0' in css)
+    check('concept tiles before pillars heading',
+          home.find('class="pillars"') < home.find('Four pillars. One applied mindset.'))
+    check('concept button gradients violet gold',
+          '.btn-gold{background:linear-gradient(92deg,#7c3aed,#a855f7 42%,#f5c542);color:#fff' in css)
+    check('concept labs chip bottom right stats plain partner plain',
+          '.labs-chip{left:auto;right:22px;bottom:22px}' in css
+          and '.stats{border-top:0;border-bottom:0}' in css
+          and '.partner-card{background:none;border:0;box-shadow:none' in css)
+    check('concept backgrounds navy pearl',
+          '[data-theme=dark]{--bg:#050816' in css and '[data-theme=light]{--bg:#f7f2e7' in css)
     # Domain switch proof on a temp copy
     with tempfile.TemporaryDirectory() as tmp:
         copy_root = os.path.join(tmp, 'site')

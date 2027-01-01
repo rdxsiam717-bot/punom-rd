@@ -498,3 +498,59 @@ ul.network b{font-size:13px;font-weight:500;color:var(--muted)}
 [data-theme=light] .sc-win-g{fill:#f59e0b;opacity:.96}
 [data-theme=light] .sc-win-c{fill:#06b6d4;opacity:.96}
 [data-theme=light] .sc-win-v{fill:#8b5cf6;opacity:.96}
+/* v0.2.6 concept match pass: module by module against approved
+   Cinematic Scholar panels, dark left plus light right. */
+/* Background plus header proportions */
+[data-theme=dark]{--bg:#050816;--bg2:#070d24}
+[data-theme=light]{--bg:#f7f2e7;--bg2:#f1ead9}
+nav.main{margin:0 auto}
+.head-actions{margin-left:0}
+/* Hero full bleed scene behind copy, floating cards right */
+.hero{padding:0}
+.hero .wrap{max-width:none;padding:0}
+.hero-grid{display:block;position:relative;min-height:660px;padding:clamp(34px,4.5vw,64px) clamp(20px,4vw,56px) clamp(30px,4vw,52px);max-width:var(--max);margin:0 auto}
+.hero-scene{position:absolute;inset:0;min-height:0;z-index:0}
+.scene-frame{border-radius:0;border:0;box-shadow:none}
+.hero-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0,rgba(5,8,22,.72) 34%,transparent 62%),linear-gradient(0deg,var(--bg) 0,transparent 22%);pointer-events:none}
+[data-theme=light] .hero-scene::after{background:linear-gradient(90deg,var(--bg) 0,rgba(247,242,231,.78) 34%,transparent 62%),linear-gradient(0deg,var(--bg) 0,transparent 22%)}
+.hero-copy{position:relative;z-index:2;max-width:600px}
+.float-card{right:clamp(16px,3vw,44px);z-index:3}
+.fc-1{top:34px}.fc-2{top:196px}.fc-3{top:356px}
+.trust{gap:14px}
+.trust::before{display:none}
+.trust-avatars{display:inline-flex}
+.trust-avatars i{width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);margin-left:-9px;background:linear-gradient(135deg,#7c3aed,#06b6d4)}
+.trust-avatars i:first-child{margin-left:0}
+.trust-avatars i:nth-child(2){background:linear-gradient(135deg,#06b6d4,#38d6e8)}
+.trust-avatars i:nth-child(3){background:linear-gradient(135deg,#f5c542,#f59e0b)}
+.trust-avatars i:nth-child(4){background:linear-gradient(135deg,#8b5cf6,#ec4899)}
+.trust-stars{color:#f5c542;letter-spacing:3px;font-size:14px}
+@media (max-width:1020px){.hero-grid{min-height:760px}.hero-copy{max-width:560px}}
+@media (max-width:640px){.hero-grid{min-height:820px;padding-top:28px}.fc-1{top:430px}.fc-2{top:552px}.fc-3{top:674px}}
+/* Buttons concept gradients: violet to gold for Join plus Start */
+.btn-gold{background:linear-gradient(92deg,#7c3aed,#a855f7 42%,#f5c542);color:#fff;box-shadow:0 12px 30px rgba(150,90,220,.34)}
+.btn-gold .ic{stroke:#fff}.btn-gold .ic .a{stroke:#fff}
+.btn-gold .play-ic{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-gold .play-ic .ic{stroke:#fff}.btn-gold .play-ic .ic .g{stroke:#fff}
+[data-theme=light] .btn-gold{background:linear-gradient(92deg,#7c3aed,#a855f7 42%,#f59e0b);color:#fff}
+/* Tiles first then pillars heading plus filter, concept order */
+.pillars{margin:0 0 30px}
+.pillars-block .sec-head{margin-top:6px}
+.filter-note{margin:12px 0 0}
+/* Approach icon scale concept proportion */
+.card .c-icon .ic{width:44px;height:44px}
+/* Labs chip bottom right like concept, image side dominant */
+.labs-chip{left:auto;right:22px;bottom:22px}
+@media (max-width:640px){.labs-chip{right:12px;bottom:12px}}
+/* Stats plain columns, no band borders like concept */
+.stats{border-top:0;border-bottom:0}
+.stat{padding:20px 26px 8px 0}
+.stat+.stat{border-left:0}
+@media (max-width:640px){.stat+.stat{border-top:0}}
+/* Partner plain right column, buttons aligned like concept */
+.partner-card{background:none;border:0;box-shadow:none;padding:0;justify-content:center}
+[data-theme=light] .partner-card{background:none}
+.partner-card .partner-cta{justify-content:flex-end}
+.partner-points{justify-items:end}
+.partner-points li{flex-direction:row-reverse}
+@media (max-width:1020px){.partner-card .partner-cta{justify-content:flex-start}.partner-points{justify-items:start}.partner-points li{flex-direction:row}}
