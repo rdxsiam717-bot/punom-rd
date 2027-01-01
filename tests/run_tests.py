@@ -209,8 +209,8 @@ def main():
     asset_refs = []
     for f in FILES:
         asset_refs += re.findall(r'assets/(?:site\.css|site\.js|site-config\.js|favicon\.svg)[^"]*', read(f))
-    check('every asset reference versioned v025',
-          bool(asset_refs) and all(r.endswith('?v=025') for r in asset_refs),
+    check('every asset reference versioned v026',
+          bool(asset_refs) and all(r.endswith('?v=026') for r in asset_refs),
           f'{len(asset_refs)} refs')
     brown = ['#c9930a', '#7d5c14', '#92400e', '#78350f', '#a16207', '#854d0e']
     grad_defs = ' '.join(re.findall(r'linear-gradient\([^)]*\)', css)).lower()
@@ -352,6 +352,31 @@ def main():
           '[data-theme=light]{--scene-floor:#aebdf0}' in css)
     check('planning badge clear of arm joint',
           '.labs-chip{left:22px;right:auto;bottom:22px}' in css)
+
+    # v0.2.6 fix cycle 6
+    check('approach cards detail lines balance interior',
+          home.count('class="card-detail"') == 3
+          and 'Validation before building' in home
+          and '.approach-intro h2.serif{font-size:clamp(32px,3.1vw,45px)' in css)
+    check('subpage heroes layered fg plus glass chips', len(pv_pages) >= 8 and all(
+          'pv-fg' in read(f) and 'pv-chip-a' in read(f) and 'pv-chip-b' in read(f)
+          for f in pv_pages), str(pv_pages))
+    check('labs flask liquid bubbles equipment',
+          'pv-lab-extra' in read('labs/index.html')
+          and 'rgba(56,214,232,.58)' in read('labs/index.html'))
+    check('partner enquiry summary card every page', all(
+          'partner-card' in read(f) and 'Enquiry summary' in read(f)
+          for f in FILES if f != '404.html'))
+    check('spacing rhythm tightened cycle6',
+          'section.block{padding:clamp(24px,3vw,38px) 0}' in css
+          and '.stat{padding:24px 26px}' in css)
+    check('footer network lighter larger',
+          'ul.network{font-size:13px;line-height:1.62;gap:10px 20px}' in css
+          and 'ul.network b{font-size:13px;font-weight:500' in css)
+    check('light scene calmed pearl sky violet windows saturated',
+          '--scene-sky1:#b9d3ef;--scene-sky2:#ded1f2' in css
+          and '[data-theme=light] .scene-frame{background:linear-gradient(140deg,#c3d9f2,#e2d6f4)}' in css
+          and '[data-theme=light] .sc-win-g{fill:#f59e0b;opacity:.96}' in css)
     # Domain switch proof on a temp copy
     with tempfile.TemporaryDirectory() as tmp:
         copy_root = os.path.join(tmp, 'site')

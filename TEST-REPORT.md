@@ -1,4 +1,4 @@
-# Test report — Punom website v0.2.5 fix cycle 5
+# Test report — Punom website v0.2.6 fix cycle 6
 
 Date: 1 January 2027. Command: `python3 tests/run_tests.py`.
 Result recorded after the final run below in the release report. Site weight
@@ -18,7 +18,7 @@ Curl plus grep evidence before this fix cycle:
 
 GitHub Pages HTML cache runs about 10 minutes. Response headers cannot be
 controlled from this repository. A returning browser profile can render stale
-HTML inside that window while curl reads the new file. Asset version v025
+HTML inside that window while curl reads the new file. Asset version v026
 defeats stale CSS plus JS pairing. It cannot defeat stale HTML itself.
 
 ## Coverage
@@ -39,7 +39,13 @@ defeats stale CSS plus JS pairing. It cannot defeat stale HTML itself.
 - Self-sufficient SVG layer asserted. Every icon shape now carries explicit fill
   none. Filled icon shape count asserts at zero.
 - Asset versioning asserted: every stylesheet, script plus favicon reference ends
-  with the v025 version query.
+  with the v026 version query.
+- Fix cycle 6 asserted: approach detail lines with smaller intro heading,
+  layered foreground plus floating glass chips on all eight subpage heroes,
+  labs flask liquid with bubbles plus equipment, partner enquiry summary
+  card on every page, tighter section plus stats rhythm, lighter footer
+  network at 13px medium weight, calmed light pearl scene with saturated
+  windows kept.
 - Fix cycle 5 asserted: detailed motif scene plus dense network on all eight
   subpage visuals, card flex layout with link pinned to the bottom plus
   tightened section rhythm, container constrained closing dividers, footer

@@ -1,5 +1,30 @@
 # Changelog
 
+## v0.2.6 fix cycle 6 — 1 January 2027
+
+Browser pass 6 rated the build 8.8 of 10 dark plus 8.5 of 10 light. Asset
+version bumps to v026. Push authorised for this update only. Custom domain
+stays skipped. Central baseUrl stays. Drive upload stays unauthorised.
+
+- Approach cards gain meaningful detail lines with gradient markers. The
+  intro heading steps down in size. Card interiors balance with links still
+  pinned to the bottom.
+- All eight subpage heroes gain layered depth matching home: foreground
+  glass panels with mini chart plus status detail, floor reflection band
+  with dashed light lines, background skyline plus network kept, floating
+  mini glass chips in both themes with identical content.
+- Labs flask cone fills with stronger liquid, violet depth layer, bubbles,
+  burner flame, stand plus bench equipment readout.
+- Partner block gains an enquiry summary card on the right side on every
+  page. Section rhythm tightens further. Stats band padding steps down.
+  Gaps above closing dividers shrink.
+- Footer network lightens: type rises to 13px, names drop to medium weight
+  in muted tone, spacing opens, column balance evens against Explore plus
+  Company.
+- Light hero scene calms toward pearl, sky plus violet with gold accents.
+  Windows stay saturated. Cards stay tinted. Scholar calm returns against
+  the cream page.
+
 ## v0.2.5 fix cycle 5 — 1 January 2027
 
 Browser pass 5 rated the build 8.6 of 10 dark plus 8.1 of 10 light. Asset
