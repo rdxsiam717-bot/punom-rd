@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.3.8 interconnected links plus richer content — 2 January 2027
+
+Headquarter order applies. Punom brings people only to interconnected
+websites plus Omor Consortium as central hub. External links go only
+to verified live sites checked at 200 before linking. Nine external
+destinations link today covering consortium, foundation plus seven
+sister sites. Five sister names stay unlinked since their github.io
+addresses returned 404. Farzana Foundation replaces every former
+foundation name in pages, footer plus documents with old name counts
+at zero. Every header page gains a split story section with reused
+hi-res image, a four step road section plus a four question FAQ with
+honest planning-stage copy. Home, Ventures, About plus Contact gain
+an interconnected sites strip. Assets bump to v039. Footer label
+reads v0.3.8. Push authorised under verified-live rebuild order.
+Custom domain stays skipped.
+
 ## v0.3.7 footer redesign professional — 2 January 2027
 
 Hriduan judged the v0.3.6 footer unprofessional from his phone screenshot.

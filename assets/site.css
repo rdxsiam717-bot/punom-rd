@@ -1055,3 +1055,39 @@ footer.site{padding:20px 0 12px}
 .foot-links a{min-height:34px}
 .foot-network li{font-size:12.5px}
 }
+
+/* v0.3.8 interconnected links plus richer content every page.
+   External links go only to verified live interconnected Omor sites with
+   Omor Consortium as central hub. Farzana Foundation name replaces the
+   former foundation name everywhere. Rich sections reuse the embedded
+   hi-res images with honest planning-stage copy. */
+.foot-network a{color:inherit;display:inline-flex;align-items:center;gap:4px;min-height:32px}
+.foot-network a::after{content:"\2197";font-size:10px;color:var(--gold);font-weight:700}
+.foot-network a:hover{color:var(--gold)}
+.foot-foundation-line a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.rich-block{padding-top:10px}
+.rich-split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center}
+.rich-h2{font-size:clamp(30px,3.4vw,44px);line-height:1.15;margin:0 0 18px}
+.rich-copy p{color:var(--muted);font-size:16px;line-height:1.7;margin:0 0 14px;max-width:38em}
+.rich-checks{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.rich-checks li{position:relative;padding-left:26px;font-size:14.5px;line-height:1.5;color:var(--text)}
+.rich-checks li::before{content:"\2713";position:absolute;left:0;top:0;color:var(--gold);font-weight:800}
+.rich-img{min-height:380px}
+.rich-intro{color:var(--muted);font-size:16px;line-height:1.7;max-width:44em;margin:0 0 26px}
+.rich-steps{grid-template-columns:repeat(4,1fr)}
+.step-card{position:relative}
+.step-num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-family:var(--serif);font-size:18px;margin-bottom:14px}
+.net-strip{margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
+.net-strip-label{font-size:11px;letter-spacing:.2em;font-weight:700;color:var(--gold);margin:0 0 12px}
+.net-chips{display:flex;flex-wrap:wrap;gap:8px}
+.net-chip{display:inline-flex;align-items:center;min-height:38px;padding:7px 15px;border:1px solid var(--border);border-radius:999px;font-size:13.5px;font-weight:600;color:var(--text);background:var(--surface)}
+.net-chip::after{content:"\2197";font-size:10px;color:var(--gold);font-weight:700;margin-left:5px}
+.net-chip:hover{border-color:var(--gold);color:var(--gold)}
+@media (max-width:1020px){.rich-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){.rich-split{grid-template-columns:1fr}.rich-img{min-height:300px;order:-1}}
+@media (max-width:640px){.rich-checks{grid-template-columns:1fr}.rich-steps{grid-template-columns:1fr}.foot-network a{min-height:0}}
+.rich-faq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.faq-item{border:1px solid var(--border);border-radius:16px;padding:16px 20px;background:var(--surface)}
+.faq-item summary{cursor:pointer;font-weight:650;font-size:15.5px;line-height:1.45;min-height:32px}
+.faq-item p{color:var(--muted);font-size:14.5px;line-height:1.65;margin:10px 0 2px}
+@media (max-width:720px){.rich-faq{grid-template-columns:1fr}}
