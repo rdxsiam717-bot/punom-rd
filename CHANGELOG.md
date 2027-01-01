@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.3.6 footer fix 3 plus phone screenshot fixes — 2 January 2027
+
+Browser pass rated dark 8 with light 7.5. Dead area sat under network
+subcolumns 2 plus 3 with the foundation note. Explore ended about 30px
+short. Network entries now redistribute 5, 4 plus 4 in explicit
+subcolumns. Foundation note spans the full network width aligned to the
+column ends. Explore gains one descriptor line. Footer background tint
+separates in both themes. Light uses warm sand with a gold top border.
+Dark uses a slightly lighter navy panel. Orphan sentence fixed. Muted
+footer contrast rises. Phone screenshots in light showed brand plus
+Explore side by side, Company full width, network in three tiny columns
+with huge link row gaps plus a very long footer. Mobile footer now runs
+brand full width compact, Explore plus Company side by side, network in
+two readable 12.5px columns, link rows 38px, footer height cut by over
+a third. Desktop-view width near 980px compacts the same way. Header
+compacts on phone with a smaller Partner pill, 40px icon buttons plus a
+readable wordmark with no crowding or wrap. Prove gold portion
+strengthens on phone light. Assets bump to v037. Footer label reads
+v0.3.6. Push authorised. Custom domain stays skipped.
+
 ## v0.3.5 footer gap fix 2 — 2 January 2027
 
 Browser pass found Explore ending about 190px early while Omor Network

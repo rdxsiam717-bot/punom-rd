@@ -886,3 +886,82 @@ ul.network{color:#d4dbf2}
 @media (max-width:1020px){.foot-grid{grid-template-columns:1fr 1fr;gap:18px 24px}.foot-grid>div:nth-child(4){grid-column:1/-1}ul.network{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){.foot-grid{grid-template-columns:1fr;gap:14px}.foot-grid>div+div{padding-top:14px}.foot-grid>div:nth-child(4){grid-column:auto}ul.network{grid-template-columns:1fr 1fr;gap:6px 14px}.foot-desc,ul.foot-mini,.foot-mini-label,.foot-status{display:none}.foot-grid>div:nth-child(2),.foot-grid>div:nth-child(3){display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-content:start}.foot-grid>div:nth-child(2)>h3,.foot-grid>div:nth-child(3)>h3,.foot-grid>div:nth-child(2)>.foot-note,.foot-grid>div:nth-child(3)>.foot-note{grid-column:1/-1}}
 @media (max-width:380px){ul.network{grid-template-columns:1fr 1fr;gap:6px 12px}}
+
+/* v0.3.6 footer fix 3 plus phone screenshot fixes.
+   Desktop: network entries redistribute 5/4/4 in explicit subcolumns so no
+   dead area sits under subcolumns 2 and 3. Foundation note spans the full
+   network width and aligns to the column ends. Explore gains one descriptor
+   line. Footer panel tint separates from the page in both themes. Orphan
+   sentence fixed in markup. Muted footer contrast raised.
+   Phone plus desktop-view-in-mobile near 980px: brand full width compact,
+   Explore and Company side by side, network two readable columns, link rows
+   38px, footer height cut by over a third. Header compacts with a smaller
+   Partner pill, 40px icon buttons and a readable wordmark. Prove gold
+   portion strengthened in light. */
+footer.site{background:#0b173a;border-top:1px solid rgba(232,196,118,.34)}
+[data-theme=light] footer.site{background:#f1e6cf;border-top:2px solid rgba(168,124,10,.55)}
+.foot-grid{align-items:stretch}
+.foot-grid>div{display:flex;flex-direction:column;min-width:0}
+.network-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+ul.network.network-col{display:block}
+ul.network.network-col li{margin:0 0 12px;line-height:1.5}
+ul.network.network-col li:last-child{margin-bottom:0}
+.foot-foundation{margin-top:auto;padding-top:12px;max-width:none}
+.foot-desc2{margin-top:6px}
+.foot-grid .foot-note{color:#d6ddf5}
+ul.network{color:#e2e7fa}
+.foot-base{color:#c3cbe6}
+[data-theme=light] .foot-grid .foot-note{color:#26335c}
+[data-theme=light] ul.network{color:#1f2c52}
+[data-theme=light] .foot-base{color:#26335c}
+.grad-signature{background-image:linear-gradient(92deg,#8b5cf6 0,#7c3aed 22%,#c9a227 48%,#e8c476 78%,#f5c542 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+[data-theme=light] .grad-signature{background-image:linear-gradient(92deg,#6d3fd4 0,#7c3aed 20%,#a87c0a 46%,#d9a420 72%,#b8860b 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+@media (max-width:1020px){
+.header-in{gap:12px;min-height:66px}
+.logo{min-width:0;gap:9px}
+.logo-mark{width:38px;height:38px}
+.logo-name{font-size:27px}
+.logo-sub{font-size:8.5px;letter-spacing:.07em;white-space:nowrap}
+.logo-sub span{display:inline;white-space:nowrap}
+.logo-sub .logo-ventures{margin-left:.4em;letter-spacing:.07em}
+.head-actions{gap:6px;margin-left:auto}
+.icon-btn{width:40px;height:40px;min-width:40px}
+.btn-head{font-size:13.5px;padding:8px 14px;min-height:40px;height:40px}
+.btn-head .ic-arrow{display:none}
+footer.site{padding:22px 0 14px}
+.foot-grid{grid-template-columns:1fr 1fr;gap:14px 20px}
+.foot-grid>div:nth-child(1){grid-column:1/-1}
+.foot-grid>div:nth-child(4){grid-column:1/-1}
+.foot-grid>div+div{border-top:0;padding-top:0}
+.foot-grid>div:nth-child(4){border-top:1px solid var(--border);padding-top:12px}
+.foot-grid h3{margin:0 0 4px}
+.foot-grid a{min-height:38px;padding:0;line-height:1.2;font-size:14.5px}
+.foot-plan,.foot-brand-focus,.foot-status,.foot-desc,.foot-desc2,.foot-mini-label,ul.foot-mini{display:none}
+.foot-note{margin-top:4px;font-size:13px;line-height:1.45}
+.foot-principles{margin-top:4px;line-height:1.3}
+.foot-principles a{min-height:38px;padding:2px}
+.network-cols{grid-template-columns:1fr 1fr;gap:4px 18px}
+ul.network{font-size:12.5px}
+ul.network.network-col li{margin:0 0 7px;line-height:1.45}
+.network-col:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.foot-foundation{margin-top:8px;padding-top:8px}
+.foot-base{margin-top:12px;padding-top:10px;gap:4px 12px}
+.foot-base a{min-height:38px;padding:4px 6px}
+}
+@media (max-width:640px){
+header.site .wrap{padding:0 12px}
+.header-in{gap:6px;min-height:60px}
+.logo{gap:7px}
+.logo-mark{width:32px;height:32px}
+.logo-name{font-size:23px}
+.logo-sub{font-size:7.6px;letter-spacing:.05em;line-height:1.35;white-space:normal}
+.logo-sub span{display:block;white-space:nowrap}
+.logo-sub .logo-ventures{margin-left:0;letter-spacing:.22em}
+.head-actions{gap:4px}
+.icon-btn{width:40px;height:40px;min-width:40px}
+.btn-head{font-size:0;padding:7px 11px;min-height:40px;height:40px}
+.btn-head::before{content:"Partner";font-size:12.5px;font-weight:600}
+.foot-grid{gap:12px 16px}
+footer.site{padding:20px 0 12px}
+}
+@media (max-width:360px){.btn-head{display:none}}

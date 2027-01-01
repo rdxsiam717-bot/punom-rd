@@ -169,7 +169,7 @@ def main():
     check('subpage hero visuals present', all('page-visual' in read(f) for f in FILES[1:9]))
     check('closing emphasis varies', all(f'close-{n}' in read(f'{n}/index.html') for n in
           ['research','labs','ventures','prototypes','publications','careers','about','contact']))
-    check('network footer compact list', '<ul class="network">' in home and home.count('<li><b>') >= 13)
+    check('network footer compact list', '<ul class="network network-col">' in home and home.count('<li><b>') >= 13)
     check('stats label clean', 'Stage &mdash; planning' not in alltext)
     for token in ['backdrop-filter:blur(18px)','scroll-margin-top:96px','ul.network','page-hero-grid',
                    'backdrop-filter:blur(16px)','.float-card{width:min(228px,58%)']:
@@ -209,8 +209,8 @@ def main():
     asset_refs = []
     for f in FILES:
         asset_refs += re.findall(r'assets/(?:site\.css|images\.css|site\.js|site-config\.js|favicon\.svg)[^"]*', read(f))
-    check('every asset reference versioned v036',
-          bool(asset_refs) and all(r.endswith('?v=036') for r in asset_refs),
+    check('every asset reference versioned v037',
+          bool(asset_refs) and all(r.endswith('?v=037') for r in asset_refs),
           f'{len(asset_refs)} refs')
     brown = ['#c9930a', '#7d5c14', '#92400e', '#78350f', '#a16207', '#854d0e']
     grad_defs = ' '.join(re.findall(r'linear-gradient\([^)]*\)', css)).lower()
@@ -406,7 +406,7 @@ def main():
         'f12cccf78e6409a04e85033fa75ef6f01e5053654fb980ee5c492c94cd35dd5c']), str(hashes))
     check('theme swap hero image dark light', '[data-theme=light]{--img-hero:url(' in images_css
           and '[data-theme=dark]{--img-hero:url(' in images_css)
-    check('images css linked versioned every page', all('images.css?v=036' in read(f) for f in FILES))
+    check('images css linked versioned every page', all('images.css?v=037' in read(f) for f in FILES))
     check('light gradient scholarly amber gold',
           '#b8860b 68%,#c9a227 100%' in css)
     check('dark depth wash below hero', '[data-theme=dark] body{background:radial-gradient' in css)
@@ -434,7 +434,7 @@ def main():
         check(f'distinct photo class {page}', f'page-visual pv-photo {cls}' in read(f'{page}/index.html'))
     check('distinct image vars defined', all(v in images_css for v in ['--img-research','--img-ventures','--img-publications','--img-prototypes']))
     check('footer planning note under brand', home.find('foot-plan') < home.find('EXPLORE'))
-    check('footer company space filled planned ownership', 'Ownership design stays planned.' in home)
+    check('footer company space filled planned ownership', 'Planned ownership design.' in home)
     check('footer network lighter hierarchy cycle8', 'ul.network b{display:inline;font-size:12px;font-weight:600;color:var(--muted)}' in css)
     check('light card separation stronger', '[data-theme=light] .card,[data-theme=light] .pillar{background:linear-gradient(160deg,rgba(255,255,255,.96)' in css)
     check('partner gradient restraint gold italic final word', all('gold-italic">together.</em>' in read(f) for f in FILES if 'Partner enquiry' in read(f)))
@@ -453,7 +453,7 @@ def main():
     check('labs crops varied', all(f'crop-{p}' in read(f'{p}/index.html') for p in ['research','ventures','prototypes','publications','careers','about','contact']))
     check('footer network lighter cycle9', 'ul.network{font-size:11.5px;line-height:1.5;gap:6px 16px;opacity:.86;font-weight:400}' in css)
     check('footer explore focus areas', 'foot-mini' in home and 'AI and Software' in home and 'Robotics and Automation' in home)
-    check('footer ownership shortened', 'Ownership design stays planned. Hamim leads it.' in home)
+    check('footer ownership shortened', 'Planned ownership design. Hamim leads.' in home)
     check('light cards warm ivory gold', '[data-theme=light] .card,[data-theme=light] .pillar{background:linear-gradient(160deg,#fffdf6,#f7ecd2)' in css)
     check('light hero saturation filter layer', 'filter:saturate(1.38) contrast(1.12)' in css)
     check('light float cards stronger', 'rgba(255,253,246,.78)' in css and 'rgba(168,124,10,.48)' in css)
@@ -463,14 +463,14 @@ def main():
     check('prove gradient gold from 55 light', '[data-theme=light] .grad-signature{background:linear-gradient(92deg,#6d3fd4 0,#7c3aed 30%,#d97706 55%,#b8860b 100%)' in css)
     check('footer network 12.5 readable both themes', 'ul.network{font-size:12.5px;line-height:1.6;gap:8px 18px;opacity:1;color:#c3cbe6}' in css and '[data-theme=light] ul.network{color:#3d4a70}' in css)
     check('footer principles links every page', all('foot-principles' in read(f) and 'Proof standard' in read(f) for f in FILES))
-    check('version label footer every page', all('foot-version">v0.3.5' in read(f) for f in FILES))
+    check('version label footer every page', all('foot-version">v0.3.6' in read(f) for f in FILES))
     check('light hero sky violet tint', 'rgba(224,232,250,.96) 0' in css and 'rgba(167,139,250,.34)' in css)
     check('light float cards opacity up', 'rgba(255,253,246,.92)' in css)
     check('light photos softened gold frame', 'filter:brightness(1.12) saturate(.82) contrast(.96)' in css and 'border:2px solid rgba(168,124,10,.65)' in css)
     check('light filter pill warm ivory gold', '[data-theme=light] .chips{background:linear-gradient(92deg,#fffdf6,#f7ecd2)' in css)
     check('light body warm navy grey', '[data-theme=light]{--muted:#54493a;--faint:#6b5d49}' in css)
     check('small dots gold navy', '.dots i:nth-child(2){background:#101a38;box-shadow:inset 0 0 0 2px #c9a227}' in css)
-    check('asset version v036 images', all('images.css?v=036' in read(f) for f in FILES))
+    check('asset version v037 images', all('images.css?v=037' in read(f) for f in FILES))
     # v0.3.1 fix cycle 11
     check('version pill small centred no stretch', '.foot-version{display:inline-flex;align-items:center;justify-content:center;height:auto;min-height:0;align-self:center;padding:2px 10px;line-height:1.4' in css and '.foot-base{align-items:center}' in css)
     check('light subpage ivory wash layer', '[data-theme=light] .page-visual.pv-photo::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:rgba(247,242,231,.28)' in css)
@@ -535,7 +535,7 @@ def main():
     check('footer mobile 320 375 compact dividers', '@media (max-width:640px){footer.site{padding:24px 0 16px}.foot-grid{grid-template-columns:1fr;gap:16px}.foot-grid>div+div{border-top:1px solid var(--border);padding-top:14px}' in css)
     check('footer small phone network two tight columns', '@media (max-width:380px){ul.network{grid-template-columns:1fr 1fr;font-size:12px}' in css)
     check('footer tv 2560 gap capped', '@media (min-width:2000px){.foot-grid{gap:18px 28px}footer.site{padding:32px 0 20px}}' in css)
-    check('footer label v035 every page', all('foot-version">v0.3.5' in read(f) for f in FILES))
+    check('footer label v036 every page', all('foot-version">v0.3.6' in read(f) for f in FILES))
     check('footer network three subcolumns desktop', 'ul.network{grid-template-columns:repeat(3,1fr);gap:12px 14px;line-height:1.55}' in css)
     check('footer network column widened', '.foot-grid{grid-template-columns:1.15fr .95fr .95fr 2.1fr;gap:16px 24px;align-items:start}' in css)
     check('footer descriptor lines every page', all(s.count('foot-desc')>=2 for s in (read(f) for f in FILES)))
@@ -544,6 +544,17 @@ def main():
     check('footer mobile compact 14px network two columns', '@media (max-width:640px){.foot-grid{grid-template-columns:1fr;gap:14px}' in css and 'ul.network{grid-template-columns:1fr 1fr;gap:6px 14px}' in css)
     check('footer light divider pill contrast', '[data-theme=light] .foot-version{color:#24315c;border-color:rgba(38,54,110,.45)' in css)
     check('footer muted contrast dark raised', '.foot-grid .foot-note{color:#c3cbe6}' in css and 'ul.network{color:#d4dbf2}' in css)
+    # v0.3.6 footer fix 3 plus phone screenshot fixes
+    check('footer network redistributed 5 4 4 every page', all(s.count('network network-col')==3 and 'network-cols' in s for s in (read(f) for f in FILES)))
+    check('footer foundation spans network width aligned ends', 'foot-foundation{margin-top:auto;padding-top:12px;max-width:none}' in css and all('foot-foundation' in read(f) for f in FILES))
+    check('footer explore descriptor line every page', all('foot-desc2' in read(f) and 'Labs in planning. Prototypes after proof.' in read(f) for f in FILES))
+    check('footer tint separation both themes', 'footer.site{background:#0b173a' in css and '[data-theme=light] footer.site{background:#f1e6cf;border-top:2px solid rgba(168,124,10,.55)}' in css)
+    check('footer orphan sentence fixed', all('Hamim leads it.' not in read(f) and 'Planned ownership design. Hamim leads.' in read(f) for f in FILES))
+    check('footer muted contrast raised v036', '.foot-grid .foot-note{color:#d6ddf5}' in css and '[data-theme=light] ul.network{color:#1f2c52}' in css)
+    check('mobile footer brand full explore company side by side', '.foot-grid>div:nth-child(1){grid-column:1/-1}' in css and '.foot-grid{grid-template-columns:1fr 1fr;gap:14px 20px}' in css)
+    check('mobile footer link rows 38px network two columns 12.5', '.foot-grid a{min-height:38px;padding:0;line-height:1.2;font-size:14.5px}' in css and '.network-cols{grid-template-columns:1fr 1fr;gap:4px 18px}' in css and 'ul.network{font-size:12.5px}' in css)
+    check('mobile header compact pill icons wordmark', '.icon-btn{width:40px;height:40px;min-width:40px}' in css and '.btn-head{font-size:13.5px;padding:8px 14px;min-height:40px;height:40px}' in css and '.logo-name{font-size:23px}' in css)
+    check('prove gold portion strengthened light', '[data-theme=light] .grad-signature{background-image:linear-gradient(92deg,#6d3fd4 0,#7c3aed 20%,#a87c0a 46%' in css)
     # v0.3.3 hi-res image upgrade
     sizes = sorted(len(_b64.b64decode(u)) for u in uris)
     check('hi-res image byte sizes exact', sizes == sorted([300870,233112,308664,310292,236690,242552,321656]), str(sizes))
