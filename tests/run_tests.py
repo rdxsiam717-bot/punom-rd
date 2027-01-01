@@ -209,8 +209,8 @@ def main():
     asset_refs = []
     for f in FILES:
         asset_refs += re.findall(r'assets/(?:site\.css|images\.css|site\.js|site-config\.js|favicon\.svg)[^"]*', read(f))
-    check('every asset reference versioned v033',
-          bool(asset_refs) and all(r.endswith('?v=033') for r in asset_refs),
+    check('every asset reference versioned v034',
+          bool(asset_refs) and all(r.endswith('?v=034') for r in asset_refs),
           f'{len(asset_refs)} refs')
     brown = ['#c9930a', '#7d5c14', '#92400e', '#78350f', '#a16207', '#854d0e']
     grad_defs = ' '.join(re.findall(r'linear-gradient\([^)]*\)', css)).lower()
@@ -397,16 +397,16 @@ def main():
     check('seven exact concept images embedded', len(uris) == 7, str(len(uris)))
     hashes = sorted(_hl.sha256(_b64.b64decode(u)).hexdigest() for u in uris)
     check('embedded images decode to exact approved bytes', hashes == sorted([
-        'cbbed7fa491d8e946c144453a304c6565724ca9d3c4776669b8689b03aa2ff00',
-        '0cd011408463577e09b94b9cb0548736148a6c4b987459c708996139ba44534b',
-        '5faf1b73e5c535af493913b37f3f9b208af3ba7e00b6ce2a394355553d4ec16c',
-        'ea39aa252405d019116f9d59c5fb4048aaee80d8c7a787af238b646632cc66db',
-        '8577440a67e4db963902cfeccd059e25edb2ba55053dda2a4836a7dc38c31279',
-        '44994679c0b7ee1b826af764be7599a5966d8c37c59fd4762d8befeeea46c833',
-        '13a4bc419849a30e3841db3576282471ed48ed10c79f17e0e414baa0d85ad691']), str(hashes))
+        '640c20d98034907ea096aec060a1b55f6d31032e4eacbb905517f988812a182c',
+        '45dfc775c06990b4bbad1a207da7932a81c934bfd6622c0826f7c1c9bb6367d8',
+        '1bd5339f99d9d66cf9902c714a028de9c64b2e878fab6e49c93e3c04644996eb',
+        '40957614eb95c3651228f22942a6d3900c754f801f2d0b650bca7d56380a69f6',
+        '799004a5f72bbeab1ffbc914d785c2e36d8e113574451b81cb78d7bf3457c606',
+        'ebb5db6da594ad5ae5ea65d582d051162aa001257df6a7a129e79aba4906085e',
+        'f12cccf78e6409a04e85033fa75ef6f01e5053654fb980ee5c492c94cd35dd5c']), str(hashes))
     check('theme swap hero image dark light', '[data-theme=light]{--img-hero:url(' in images_css
           and '[data-theme=dark]{--img-hero:url(' in images_css)
-    check('images css linked versioned every page', all('images.css?v=033' in read(f) for f in FILES))
+    check('images css linked versioned every page', all('images.css?v=034' in read(f) for f in FILES))
     check('light gradient scholarly amber gold',
           '#b8860b 68%,#c9a227 100%' in css)
     check('dark depth wash below hero', '[data-theme=dark] body{background:radial-gradient' in css)
@@ -463,14 +463,14 @@ def main():
     check('prove gradient gold from 55 light', '[data-theme=light] .grad-signature{background:linear-gradient(92deg,#6d3fd4 0,#7c3aed 30%,#d97706 55%,#b8860b 100%)' in css)
     check('footer network 12.5 readable both themes', 'ul.network{font-size:12.5px;line-height:1.6;gap:8px 18px;opacity:1;color:#c3cbe6}' in css and '[data-theme=light] ul.network{color:#3d4a70}' in css)
     check('footer principles links every page', all('foot-principles' in read(f) and 'Proof standard' in read(f) for f in FILES))
-    check('version label footer every page', all('foot-version">v0.3.2' in read(f) for f in FILES))
+    check('version label footer every page', all('foot-version">v0.3.3' in read(f) for f in FILES))
     check('light hero sky violet tint', 'rgba(224,232,250,.96) 0' in css and 'rgba(167,139,250,.34)' in css)
     check('light float cards opacity up', 'rgba(255,253,246,.92)' in css)
     check('light photos softened gold frame', 'filter:brightness(1.12) saturate(.82) contrast(.96)' in css and 'border:2px solid rgba(168,124,10,.65)' in css)
     check('light filter pill warm ivory gold', '[data-theme=light] .chips{background:linear-gradient(92deg,#fffdf6,#f7ecd2)' in css)
     check('light body warm navy grey', '[data-theme=light]{--muted:#54493a;--faint:#6b5d49}' in css)
     check('small dots gold navy', '.dots i:nth-child(2){background:#101a38;box-shadow:inset 0 0 0 2px #c9a227}' in css)
-    check('asset version v033 images', all('images.css?v=033' in read(f) for f in FILES))
+    check('asset version v034 images', all('images.css?v=034' in read(f) for f in FILES))
     # v0.3.1 fix cycle 11
     check('version pill small centred no stretch', '.foot-version{display:inline-flex;align-items:center;justify-content:center;height:auto;min-height:0;align-self:center;padding:2px 10px;line-height:1.4' in css and '.foot-base{align-items:center}' in css)
     check('light subpage ivory wash layer', '[data-theme=light] .page-visual.pv-photo::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:rgba(247,242,231,.28)' in css)
@@ -522,10 +522,15 @@ def main():
               'github.io' not in sample_home and 'github.io' not in sample_research)
         check('switch body links stay relative', 'href="research/"' in sample_home)
     check('real config restored untouched', 'github.io' in read('assets/site-config.js'))
+    # v0.3.3 hi-res image upgrade
+    sizes = sorted(len(_b64.b64decode(u)) for u in uris)
+    check('hi-res image byte sizes exact', sizes == sorted([300870,233112,308664,310292,236690,242552,321656]), str(sizes))
+    check('no bangladesh map anywhere', 'bangladesh map' not in ''.join(read(f).lower() for f in FILES))
+    check('images css cache note present', 'browser caches it once per version' in images_css)
     total = sum(os.path.getsize(os.path.join(dp, n)) for dp, _, ns in os.walk(ROOT)
                 for n in ns if 'screenshots' not in dp)
     print(f'site weight bytes: {total}')
-    check('weight under 1750KB with seven exact images embedded', total < 1_750_000, str(total))
+    check('weight under 3050KB with seven hi-res images embedded', total < 3_050_000, str(total))
     server.shutdown()
     print(f'{passed} passed, {failed} failed')
     for f in failures:

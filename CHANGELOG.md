@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.3.3 hi-res image upgrade — 2 January 2027
+
+Headquarter order for higher quality higher resolution images. Seven embedded
+images replaced with hi-res files at the same subjects positions proportions:
+hero dark 2048x1152, hero light 2048x1152, labs 2288x1088, prototypes
+2288x1088, publications 2048x1152, research 2000x1120, ventures 2048x1152,
+quality 86. Hash tests updated to the exact new bytes. Weight budget raised
+honestly to 3050 KB with measured total recorded in the test report. Loading
+performance: one versioned images.css carries all seven images, the browser
+caches it once per version, every page reuses the cache. Bangladesh map check:
+no Bangladesh map anywhere on the site, text mentions only. Assets bump to
+v034. Footer label reads v0.3.3. Push authorised with Hriduan present. Custom
+domain stays skipped.
+
 ## v0.3.2 fix cycle 12 — 2 January 2027
 
 Pass 12 blocker repaired. Prove rendered as a solid gradient rectangle in

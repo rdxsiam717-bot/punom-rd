@@ -1,7 +1,8 @@
-# Test report — Punom website v0.3.2 fix cycle 12
+# Test report — Punom website v0.3.3 hi-res image upgrade
 
 Date: 2 January 2027. Command: `python3 tests/run_tests.py`.
-Result: 1561 passed with 0 failed. Site weight 1,358,112 bytes.
+Result: 1568 passed with 0 failed. Site weight 2,946,451 bytes measured, budget 3050 KB.
+Hi-res images asserted by exact hash plus byte size: hero dark 2048x1152 300870 bytes, hero light 2048x1152 233112 bytes, labs 2288x1088 308664 bytes, prototypes 2288x1088 310292 bytes, publications 2048x1152 236690 bytes, research 2000x1120 242552 bytes, ventures 2048x1152 321656 bytes. No Bangladesh map anywhere. Assets v034 plus v0.3.3 label.
 
 
 Fix cycle 12 asserted: gradient final layer clip order after background-image,

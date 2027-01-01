@@ -1,6 +1,6 @@
 # Punom Research And Development Ventures website
 
-Version v0.3.2 fix cycle 12 polish on the v0.2.0 rebuild. Rebuilt from scratch on 1 January 2027 to match the approved
+Version v0.3.3 hi-res image upgrade on fix cycle 12 polish on the v0.2.0 rebuild. Rebuilt from scratch on 1 January 2027 to match the approved
 Cinematic Scholar concept after Hriduan judged the v0.1.0 live site a mismatch.
 Push plus GitHub Pages verification for this rebuild update were authorised in the
 rebuild dispatch. Custom domain connection stays skipped until Hriduan is ready.
@@ -12,7 +12,7 @@ Live address today: https://hriduan-workspace.github.io/punom-rd/
 Cinematic Scholar. Dark theme is cinematic navy with violet, cyan plus gold.
 Light theme is pearl ivory with navy. Both themes carry identical content with
 identical module order. Oversized serif display type pairs with a clean sans body.
-Hero plus labs scenes are detailed inline SVG illustrations themed by CSS variables.
+Hero plus labs scenes are hi-res concept photographs embedded in assets/images.css. Dimensions: hero dark 2048x1152, hero light 2048x1152, labs 2288x1088, prototypes 2288x1088, publications 2048x1152, research 2000x1120, ventures 2048x1152, quality 86. Loading performance: one versioned images.css carries all seven images, the browser caches it once per version, every page then reuses the cache with zero extra image requests. No Bangladesh map appears anywhere on the site. Bangladesh appears in text only.
 No living creatures appear anywhere. Zero external requests. System fonts only.
 
 Home modules in concept order: header with gradient P monogram, hero with Invent,
@@ -27,7 +27,7 @@ works today with a future root domain tomorrow.
 
 ## Asset versioning plus self-sufficient SVG
 
-Every asset reference carries a version query. Current release uses v033 on the
+Every asset reference carries a version query. Current release uses v034 on the
 stylesheet, both scripts plus the favicon. Bump the version on every release so a
 returning visitor never pairs new HTML with stale cached CSS. Every inline SVG is
 self-sufficient: width plus height plus fill plus stroke attributes live in the
@@ -102,7 +102,7 @@ plus contact. Footer reaches every route plus the Omor network list by name with
 role. Sister company live URLs stay unclaimed until verified live. Omor Foundation
 independence is stated in the footer with connection through Omor Consortium only.
 
-Performance budget: under 500 KB total site weight. Current weight is recorded in
+Performance budget: under 3050 KB total site weight with seven hi-res images embedded. Current weight is recorded in
 TEST-REPORT.md.
 
 ## GitHub Pages cache honesty note
