@@ -1,5 +1,36 @@
 # Changelog
 
+## v0.2.7 fix cycle 7 — 1 January 2027
+
+Browser pass 7 rated cycle 6 at 7.5 of 10 dark plus 7 of 10 light. Exact
+concept images now replace every illustration scene. Asset version bumps
+to v027. Push authorised for this update only. Custom domain stays
+skipped. Central baseUrl stays. Drive upload stays unauthorised.
+
+- Three images generated from the approved Cinematic Scholar design with
+  matching subject, composition, palette plus placement: dark hero lab,
+  light hero lab plus labs bench. Embedded as data URIs in
+  assets/images.css because the snapshot route is text only. Theme switch
+  swaps the hero image. Tests decode every data URI plus assert exact
+  byte hashes.
+- Home hero photo runs edge to edge with a left scrim. Subject sits right
+  clear of headline plus buttons. Floating cards turn true glass over
+  the photo.
+- Pillars heading plus filter return above the tiles. Usability wins over
+  the ambiguous concept order. Deviation documented.
+- Partner section turns plain again. Enquiry summary list removed. One
+  button system everywhere: violet to cyan primary, gold outline
+  secondary visible in both themes. Purple to orange clash removed.
+- Dark background gains a navy constellation wash below the hero. Cards
+  gain gradient depth plus shadow.
+- Light gradient italics settle on scholarly amber gold.
+- Subpage heroes turn photo based with one clean status chip. Skeleton
+  blocks plus corner chip clutter removed. Labs hero uses the labs photo.
+  Labs wide card heading varies to end the duplicate.
+- Footer columns balance. Network names regain readable hierarchy.
+- Weight budget rises to 1150KB honestly. Exact concept photography
+  embedded as text carries the increase.
+
 ## v0.2.6 fix cycle 6 — 1 January 2027
 
 Browser pass 6 rated the build 8.8 of 10 dark plus 8.5 of 10 light. Asset

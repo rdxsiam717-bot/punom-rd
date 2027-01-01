@@ -118,8 +118,8 @@ def main():
         pos = max(pos, nxt)
     check('home filter chips', home.count('data-filter=') == 4)
     check('home pillar categories', home.count('data-cat=') == 4)
-    check('home hero svg scene', 'glass research lab' in home and 'sc-arm-g' in home)
-    check('home labs svg scene', 'planned lab bench' in home)
+    check('home hero exact photo scene', 'hero-scene' in home and 'float-card fc-1' in home)
+    check('home labs exact photo scene', 'labs-scene labs-photo' in home and 'PLANNING STAGE' in home)
     check('home no fake ratings', 'stars' not in home.lower())
     check('home no invented domain', 'punomrdv.com' not in home)
     about = read('about/index.html')
@@ -208,9 +208,9 @@ def main():
           all('stop-color="' in s for s in scene_stops), f'{len(scene_stops)} stops')
     asset_refs = []
     for f in FILES:
-        asset_refs += re.findall(r'assets/(?:site\.css|site\.js|site-config\.js|favicon\.svg)[^"]*', read(f))
-    check('every asset reference versioned v026',
-          bool(asset_refs) and all(r.endswith('?v=026') for r in asset_refs),
+        asset_refs += re.findall(r'assets/(?:site\.css|images\.css|site\.js|site-config\.js|favicon\.svg)[^"]*', read(f))
+    check('every asset reference versioned v027',
+          bool(asset_refs) and all(r.endswith('?v=027') for r in asset_refs),
           f'{len(asset_refs)} refs')
     brown = ['#c9930a', '#7d5c14', '#92400e', '#78350f', '#a16207', '#854d0e']
     grad_defs = ' '.join(re.findall(r'linear-gradient\([^)]*\)', css)).lower()
@@ -246,12 +246,14 @@ def main():
     check('float cards compact translucent far right',
           'right:10px;padding:12px 14px' in css and 'rgba(24,38,88,.62)' in css
           and 'rgba(14,22,54,.55)' in css and 'backdrop-filter:blur(16px)' in css)
-    check('hero glass gradient volumes', 'url(#glassg)' in home and 'url(#glassside)' in home
-          and 'url(#glassroof)' in home)
-    check('chip circuit grid clipped bevel glow',
-          'chipclip' in home and 'rgba(255,255,255,.55)' in home)
-    check('chip pins attached thick', home.count('sc-pin') >= 5 and 'y1="544"' in home)
-    check('robot arm enlarged front left', 'transform="translate(-10,-38) scale(1.05)"' in home)
+    check('hero exact concept photo replaces illustration', 'var(--img-hero)' in css
+          and 'scene-frame' not in home)
+    check('hero scrim left subject right', 'background-position:center right' in css
+          and 'rgba(5,8,22,.94)' in css)
+    check('floating cards true glass over photo', 'rgba(24,38,88,.38)' in css
+          and 'backdrop-filter:blur(20px)' in css)
+    check('hero edge to edge no scene frame', '.hero{background-image:' in css
+          and 'hero-scene::after{display:none}' in css)
     check('light windows saturated', '[data-theme=light] .sc-win-g{fill:#f59e0b;opacity:.96}' in css
           and '[data-theme=light] .sc-win-c{fill:#06b6d4;opacity:.96}' in css
           and '[data-theme=light] .sc-win-v{fill:#8b5cf6;opacity:.96}' in css)
@@ -272,11 +274,10 @@ def main():
           '.icon-btn{width:44px;height:44px;min-width:44px;border:1px solid var(--border);background:var(--surface2)' in css
           and '.icon-btn .ic{width:20px;height:20px}' in css)
     labs_pages = [f for f in FILES if 'labs-scene' in read(f)]
-    check('labs monitors gradient screens', bool(labs_pages) and all(
-          'class="sc-monitor"' in read(f) and 'id="mong"' in read(f) and 'id="mongl"' in read(f)
-          and 'sc-monitor-detail' in read(f) for f in labs_pages), str(labs_pages))
-    check('monitor light theme lighter gradient',
-          '[data-theme=light] .sc-monitor{fill:url(#mongl)}' in css)
+    check('labs exact concept photo every labs card', bool(labs_pages) and all(
+          'labs-scene labs-photo' in read(f) for f in labs_pages), str(labs_pages))
+    check('labs photo css var both themes', 'var(--img-labs)' in css
+          and '[data-theme=light] .labs-scene.labs-photo' in css)
     check('footer network subordinate columns',
           '.foot-grid{grid-template-columns:1.5fr .75fr .75fr .95fr}' in css
           and 'ul.network b{font-weight:500' in css)
@@ -299,8 +300,8 @@ def main():
     check('grad compressed stops gold from 62 light',
           '#0891b2 0,#7c3aed 35%,#f59e0b 62%,#facc15 100%' in css)
     pv_pages = [f for f in FILES if 'page-visual' in read(f)]
-    check('subpage visuals enriched depth layer', len(pv_pages) >= 8 and all(
-          'pv-depth' in read(f) and 'pv-city' in read(f) for f in pv_pages), str(pv_pages))
+    check('subpage visuals photo depth layer', len(pv_pages) >= 8 and all(
+          'page-visual pv-photo' in read(f) for f in pv_pages), str(pv_pages))
     check('pv motif thinner saturated gold ring',
           '.pv-motif{stroke-width:4.5}' in css
           and '[data-theme=light] .pv-motif .g{stroke:#f59e0b}' in css)
@@ -313,8 +314,7 @@ def main():
           and '[data-theme=light] .scene-frame{background:linear-gradient(140deg,#5b93dd,#a78bfa)}' in css)
     check('light cards tinted translucent not plain white',
           '[data-theme=light] .card,[data-theme=light] .pillar{background:linear-gradient(160deg,rgba(255,255,255,.84),rgba(214,228,250,.74))' in css)
-    check('robot arm fully inside panel transform',
-          'transform="translate(-10,-38) scale(1.05)"' in home)
+    check('hero copy clear of subject max width', '.hero-copy{max-width:560px}' in css)
     check('pillar tints consistent hot subtler',
           '.pillar{background:linear-gradient(160deg,rgba(124,58,237,.15)' in css
           and '.pillar.hot{background:linear-gradient(160deg,rgba(124,58,237,.24)' in css)
@@ -331,8 +331,9 @@ def main():
           and 'foot-plan' in home and 'Contact details stay Not stated until real.' in home)
 
     # v0.2.5 fix cycle 5
-    check('subpage heroes detailed motif plus dense network', len(pv_pages) >= 8 and all(
-          'pv-detail' in read(f) and 'pv-net' in read(f) for f in pv_pages), str(pv_pages))
+    check('subpage heroes single clean chip no skeleton clutter', len(pv_pages) >= 8 and all(
+          'pv-chip-a' in read(f) and 'pv-chip-b' not in read(f) and 'pv-detail' not in read(f)
+          for f in pv_pages), str(pv_pages))
     check('card dead space reduced link pinned bottom',
           '.card,.pillar{display:flex;flex-direction:column;padding:24px 24px 18px}' in css
           and '.card .explore,.pillar .explore{margin-top:auto' in css
@@ -358,15 +359,12 @@ def main():
           home.count('class="card-detail"') == 3
           and 'Validation before building' in home
           and '.approach-intro h2.serif{font-size:clamp(32px,3.1vw,45px)' in css)
-    check('subpage heroes layered fg plus glass chips', len(pv_pages) >= 8 and all(
-          'pv-fg' in read(f) and 'pv-chip-a' in read(f) and 'pv-chip-b' in read(f)
-          for f in pv_pages), str(pv_pages))
-    check('labs flask liquid bubbles equipment',
-          'pv-lab-extra' in read('labs/index.html')
-          and 'rgba(56,214,232,.58)' in read('labs/index.html'))
-    check('partner enquiry summary card every page', all(
-          'partner-card' in read(f) and 'Enquiry summary' in read(f)
-          for f in FILES if f != '404.html'))
+    check('labs subpage hero uses labs photo', 'page-visual pv-photo pv-labs' in read('labs/index.html'))
+    check('labs wide heading varied no duplicate',
+          'A bench built for' in read('labs/index.html'))
+    check('partner plain no enquiry summary list', all(
+          'Enquiry summary' not in read(f) and 'partner-points' not in read(f)
+          for f in FILES))
     check('spacing rhythm tightened cycle6',
           'section.block{padding:clamp(24px,3vw,38px) 0}' in css
           and '.stat{padding:24px 26px}' in css)
@@ -381,16 +379,36 @@ def main():
     check('concept hero full bleed scene copy over panel',
           'class="hero-copy"' in home and '.hero-scene{position:absolute;inset:0' in css
           and '.scene-frame{border-radius:0;border:0' in css)
-    check('concept tiles before pillars heading',
-          home.find('class="pillars"') < home.find('Four pillars. One applied mindset.'))
-    check('concept button gradients violet gold',
-          '.btn-gold{background:linear-gradient(92deg,#7c3aed,#a855f7 42%,#f5c542);color:#fff' in css)
+    check('pillars heading filter above tiles usability order',
+          home.find('Four pillars. One applied mindset.') < home.find('class="pillars"'))
+    check('one button system violet cyan primary gold outline',
+          'btn btn-gold' not in alltext and '#b45309' in css
+          and '.btn-grad{background:linear-gradient(92deg,#7c3aed,#2563eb 55%,#06b6d4);color:#fff}' in css)
     check('concept labs chip bottom right stats plain partner plain',
           '.labs-chip{left:auto;right:22px;bottom:22px}' in css
           and '.stats{border-top:0;border-bottom:0}' in css
           and '.partner-card{background:none;border:0;box-shadow:none' in css)
     check('concept backgrounds navy pearl',
           '[data-theme=dark]{--bg:#050816' in css and '[data-theme=light]{--bg:#f7f2e7' in css)
+    # v0.2.7 exact concept images
+    import base64 as _b64, hashlib as _hl
+    images_css = read('assets/images.css')
+    uris = re.findall(r'data:image/webp;base64,([A-Za-z0-9+/=]+)', images_css)
+    check('three exact concept images embedded', len(uris) == 3, str(len(uris)))
+    hashes = sorted(_hl.sha256(_b64.b64decode(u)).hexdigest() for u in uris)
+    check('embedded images decode to exact approved bytes', hashes == sorted([
+        'cbbed7fa491d8e946c144453a304c6565724ca9d3c4776669b8689b03aa2ff00',
+        '0cd011408463577e09b94b9cb0548736148a6c4b987459c708996139ba44534b',
+        '5faf1b73e5c535af493913b37f3f9b208af3ba7e00b6ce2a394355553d4ec16c']), str(hashes))
+    check('theme swap hero image dark light', '[data-theme=light]{--img-hero:url(' in images_css
+          and '[data-theme=dark]{--img-hero:url(' in images_css)
+    check('images css linked versioned every page', all('images.css?v=027' in read(f) for f in FILES))
+    check('light gradient scholarly amber gold',
+          '#b8860b 68%,#c9a227 100%' in css)
+    check('dark depth wash below hero', '[data-theme=dark] body{background:radial-gradient' in css)
+    check('footer balanced readable network cycle7',
+          '.foot-grid{grid-template-columns:1.25fr .82fr .82fr 1.35fr;gap:32px}' in css
+          and 'ul.network b{display:block;font-size:12.5px;font-weight:600;color:var(--text)}' in css)
     # Domain switch proof on a temp copy
     with tempfile.TemporaryDirectory() as tmp:
         copy_root = os.path.join(tmp, 'site')
@@ -419,7 +437,7 @@ def main():
     total = sum(os.path.getsize(os.path.join(dp, n)) for dp, _, ns in os.walk(ROOT)
                 for n in ns if 'screenshots' not in dp)
     print(f'site weight bytes: {total}')
-    check('weight under 500KB', total < 500_000, str(total))
+    check('weight under 1150KB with exact concept images embedded', total < 1_150_000, str(total))
     server.shutdown()
     print(f'{passed} passed, {failed} failed')
     for f in failures:

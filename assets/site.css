@@ -554,3 +554,55 @@ nav.main{margin:0 auto}
 .partner-points{justify-items:end}
 .partner-points li{flex-direction:row-reverse}
 @media (max-width:1020px){.partner-card .partner-cta{justify-content:flex-start}.partner-points{justify-items:start}.partner-points li{flex-direction:row}}
+/* v0.2.7 fix cycle 7: exact concept images plus pass 7 regression fixes.
+   Images live in assets/images.css as data URIs with theme swap. */
+/* 1 Hero photo edge to edge, scrim left, subject right */
+.hero{background-image:linear-gradient(90deg,rgba(5,8,22,.94) 0,rgba(5,8,22,.78) 34%,rgba(5,8,22,.18) 58%,rgba(5,8,22,0) 78%),linear-gradient(0deg,#050816 0,transparent 24%),var(--img-hero);background-size:cover;background-position:center right;background-repeat:no-repeat}
+[data-theme=light] .hero{background-image:linear-gradient(90deg,rgba(247,242,231,.96) 0,rgba(247,242,231,.82) 34%,rgba(247,242,231,.22) 58%,rgba(247,242,231,0) 78%),linear-gradient(0deg,#f7f2e7 0,transparent 24%),var(--img-hero)}
+.hero::before{display:none}
+.hero-scene::after{display:none}
+.hero-grid{min-height:680px}
+.hero-copy{max-width:560px}
+.hero .lede{color:var(--text);opacity:.88}
+[data-theme=light] .hero .lede{color:#26355c;opacity:1}
+.hero .badge{background:rgba(10,16,44,.42);backdrop-filter:blur(10px)}
+[data-theme=light] .hero .badge{background:rgba(255,255,255,.55)}
+/* 2 Floating cards true glass over photo */
+.float-card{background:linear-gradient(150deg,rgba(24,38,88,.38),rgba(14,22,54,.28));backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7);border:1px solid rgba(200,218,255,.45)}
+[data-theme=light] .float-card{background:linear-gradient(150deg,rgba(255,255,255,.42),rgba(214,228,250,.30));border-color:rgba(255,255,255,.8)}
+/* 3 Pillars heading plus filter above tiles, usability order */
+.pillars{margin:22px 0 0}
+.pillars-block .sec-head{margin-top:0}
+.filter-note{margin:12px 0 0}
+/* 4 Partner plain, one button system */
+.partner-card{background:none;border:0;box-shadow:none;padding:0}
+.partner-card .partner-cta{justify-content:flex-end}
+.btn-grad{background:linear-gradient(92deg,#7c3aed,#2563eb 55%,#06b6d4);color:#fff}
+[data-theme=light] .btn-grad{background:linear-gradient(92deg,#7c3aed,#2563eb 55%,#0891b2);color:#fff}
+.btn-outline{background:rgba(245,197,66,.10);border:1.5px solid rgba(217,164,32,.85);color:var(--text)}
+[data-theme=light] .btn-outline{background:rgba(255,255,255,.55);border-color:#b45309;color:#101a38}
+.btn-outline .play-ic{border-color:rgba(217,164,32,.8);color:#d9a420}
+/* 5 Dark depth below hero, card depth */
+[data-theme=dark] body{background:radial-gradient(1100px 620px at 85% -4%,rgba(124,58,237,.20),transparent 60%),radial-gradient(900px 560px at 4% 34%,rgba(6,182,212,.12),transparent 60%),radial-gradient(800px 520px at 92% 78%,rgba(245,197,66,.08),transparent 60%),#050816}
+[data-theme=dark] .card,[data-theme=dark] .pillar{background:linear-gradient(160deg,rgba(124,58,237,.20),rgba(6,182,212,.10) 58%,rgba(245,197,66,.08)),#0b1230;box-shadow:0 20px 48px rgba(1,4,18,.55),inset 0 1px 0 rgba(190,210,255,.14)}
+[data-theme=dark] .labs-card{background:linear-gradient(160deg,rgba(124,58,237,.16),rgba(6,182,212,.08)),#0b1230;box-shadow:0 24px 56px rgba(1,4,18,.55)}
+/* 6 Light gradient scholarly amber gold */
+[data-theme=light] .grad-text{background:linear-gradient(92deg,#0891b2 0,#7c3aed 35%,#b8860b 68%,#c9a227 100%);background-size:100% 100%;-webkit-background-clip:text;background-clip:text}
+/* 7 Photo subpage heroes plus labs photo, single chip */
+.page-visual.pv-photo{position:relative;min-height:420px;border:0;border-radius:26px;background-image:linear-gradient(0deg,rgba(5,8,22,.42),transparent 46%),var(--img-hero);background-size:cover;background-position:center right;box-shadow:0 24px 56px rgba(1,4,18,.42)}
+[data-theme=light] .page-visual.pv-photo{background-image:linear-gradient(0deg,rgba(247,242,231,.34),transparent 46%),var(--img-hero)}
+.page-visual.pv-labs{background-image:linear-gradient(0deg,rgba(5,8,22,.42),transparent 46%),var(--img-labs);background-position:center}
+[data-theme=light] .page-visual.pv-labs{background-image:linear-gradient(0deg,rgba(247,242,231,.30),transparent 46%),var(--img-labs)}
+.pv-chip-a{position:absolute;left:20px;bottom:20px;padding:10px 18px;border-radius:999px;background:rgba(10,16,44,.46);backdrop-filter:blur(14px);border:1px solid rgba(200,218,255,.5);color:#f4f1e8;font-size:13.5px;font-weight:600;letter-spacing:.04em}
+[data-theme=light] .pv-chip-a{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.85);color:#101a38}
+.labs-scene.labs-photo{background-image:linear-gradient(0deg,rgba(5,8,22,.36),transparent 44%),var(--img-labs);background-size:cover;background-position:center;border-radius:22px;overflow:hidden;min-height:440px}
+[data-theme=light] .labs-scene.labs-photo{background-image:linear-gradient(0deg,rgba(247,242,231,.22),transparent 44%),var(--img-labs)}
+.labs-chip{background:rgba(10,16,44,.52);backdrop-filter:blur(16px);border:1px solid rgba(200,218,255,.5);color:#f4f1e8}
+.labs-chip span{color:#c3cbe6}
+/* 8 Footer balance plus readable network hierarchy */
+.foot-grid{grid-template-columns:1.25fr .82fr .82fr 1.35fr;gap:32px}
+ul.network{grid-template-columns:1fr 1fr;font-size:12.5px;line-height:1.6;gap:9px 20px;opacity:1;color:var(--muted)}
+ul.network b{display:block;font-size:12.5px;font-weight:600;color:var(--text)}
+.foot-grid h3{color:var(--gold)}
+@media (max-width:1020px){.foot-grid{grid-template-columns:1fr 1fr}.hero-grid{min-height:780px}}
+@media (max-width:640px){.hero{background-position:72% center}.hero-grid{min-height:860px}.page-visual.pv-photo{min-height:320px}.labs-scene.labs-photo{min-height:340px}}

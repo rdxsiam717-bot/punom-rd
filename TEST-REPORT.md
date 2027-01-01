@@ -1,4 +1,4 @@
-# Test report — Punom website v0.2.6 fix cycle 6
+# Test report — Punom website v0.2.7 fix cycle 7
 
 Date: 1 January 2027. Command: `python3 tests/run_tests.py`.
 Result recorded after the final run below in the release report. Site weight
@@ -78,24 +78,24 @@ or in a fresh browser profile.
 
 ## Concept comparison, module by module
 
-Approved Cinematic Scholar panels compared against the build in cycle 6.
+Approved Cinematic Scholar panels compared against the build in cycle 7.
 Deviations found were fixed in this cycle unless a truth rule or programme
 mandate overrides the concept art.
 
-| Module | Concept | Build after cycle 6 |
+| Module | Concept | Build after cycle 7 |
 | --- | --- | --- |
 | Header | Logo left, nav centre, search, Sign in, gradient Partner pill | Matched, plus theme toggle kept for parity |
 | Hero type | Badge, Invent Prove Build serif stack, lede, two buttons | Matched, Prove gradient italic |
-| Hero scene | Full bleed lab scene behind copy, chip foreground, arm right | Matched, scene now full bleed with copy overlay |
+| Hero scene | Full bleed lab scene behind copy, chip foreground, arm right | Exact generated concept photo edge to edge, left scrim, subject right |
 | Floating cards | Three glass cards stacked right over scene | Matched position, size plus translucency |
-| Pillar tiles | Four tiles directly under hero, Robotics tinted | Matched order plus tint |
-| Filter | Pillars heading left, filter pills right, below tiles | Matched order, filter still controls tiles |
+| Pillar tiles | Four tiles directly under hero, Robotics tinted | Tiles kept, Robotics tint kept |
+| Filter | Pillars heading left, filter pills right, below tiles | Heading plus filter above tiles, usability deviation documented |
 | Approach | Intro left, three tall cards, Join gradient button | Matched, detail lines fill interiors |
-| Labs wide card | Copy left, lab image right, chip bottom right | Matched, chip returned bottom right |
+| Labs wide card | Copy left, lab image right, chip bottom right | Exact labs photo, chip bottom right over photo |
 | Stats | Four plain columns, no band borders | Matched, borders removed |
-| Partner | Heading left, buttons right, plain ground | Matched, summary points plain with no card chrome |
+| Partner | Heading left, buttons right, plain ground | Matched plain with summary list removed |
 | Footer | Minimal single line in concept art | Network footer kept by programme mandate, lightened |
-| Buttons | Explore violet cyan, Partner outline, Join plus Start violet gold | Matched gradients plus outline |
+| Buttons | Explore violet cyan, Partner outline, Join plus Start violet gold | One system: violet cyan primary, gold outline secondary |
 | Background | Deep navy dark, pearl cream light | Matched #050816 plus #f7f2e7 |
 | Trust row | Avatar circles plus star rating in concept art | Text only, fake rating refused by truth rule |
 
