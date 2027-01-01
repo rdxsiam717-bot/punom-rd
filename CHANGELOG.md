@@ -1,5 +1,37 @@
 # Changelog
 
+## v0.2.4 fix cycle 4 — 1 January 2027
+
+Browser pass 4 rated the current build 8 of 10 dark plus 7 of 10 light with the
+current build confirmed plus no cache issue. Asset version bumps to v024. Push
+authorised for this update only. Custom domain stays skipped. Central baseUrl
+stays. Drive upload stays unauthorised for this cycle.
+
+- Wordmark subtitle is truly one line in header plus footer. Inline block styles
+  are removed. Lockup widens to 344px with 9px type, tighter tracking plus
+  nowrap. Gold VENTURES sits on the same line with no indent.
+- Gradient italics compress stops so short words show gold: cyan at 0, violet
+  at 35 percent, gold from 62 to 100 percent in both themes. No rust stop.
+- Every subpage hero visual gains a depth layer: glass panel, sheen, orbit
+  rings, city skyline with saturated windows, denser network plus floor glow.
+  Motif stroke thins. Gold ring stays saturated gold in light theme with no
+  brown or olive tone.
+- Button decision recorded: Partner with Punom joins Join plus Start as gold
+  filled with navy text at 10.55 to 1 contrast. Explore research plus See our
+  approach keep the single outline style with a faint gold wash.
+- Light hero deepens: stronger sky gradient, building tint, saturated scene
+  glows plus tinted translucent cards instead of plain white.
+- Robot arm moves fully inside the hero panel. Base joint no longer clips.
+- Pillar cards share a consistent tint. Robotics highlight stays slightly
+  stronger plus elegant with no lone garish wash.
+- Section padding rhythm tightens. Dead gaps close between pillars, approach,
+  closing module plus footer.
+- Sticky header turns near opaque glass so scrolled headings stay illegible
+  through it while the glass feel remains.
+- Footer balances: network list runs three subcolumns in a wider column. A
+  planning note fills space under Explore. Contact stays Not stated.
+- Tests assert each fix above. Comma rule stays zero.
+
 ## v0.2.3 fix cycle 3 — 1 January 2027
 
 Browser pass 3 rated v0.2.2 rendered 6 of 10 dark plus 5.5 of 10 light. Three

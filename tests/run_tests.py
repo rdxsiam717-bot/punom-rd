@@ -209,8 +209,8 @@ def main():
     asset_refs = []
     for f in FILES:
         asset_refs += re.findall(r'assets/(?:site\.css|site\.js|site-config\.js|favicon\.svg)[^"]*', read(f))
-    check('every asset reference versioned v023',
-          bool(asset_refs) and all(r.endswith('?v=023') for r in asset_refs),
+    check('every asset reference versioned v024',
+          bool(asset_refs) and all(r.endswith('?v=024') for r in asset_refs),
           f'{len(asset_refs)} refs')
     brown = ['#c9930a', '#7d5c14', '#92400e', '#78350f', '#a16207', '#854d0e']
     grad_defs = ' '.join(re.findall(r'linear-gradient\([^)]*\)', css)).lower()
@@ -251,7 +251,7 @@ def main():
     check('chip circuit grid clipped bevel glow',
           'chipclip' in home and 'rgba(255,255,255,.55)' in home)
     check('chip pins attached thick', home.count('sc-pin') >= 5 and 'y1="544"' in home)
-    check('robot arm enlarged front left', 'transform="translate(-26,26) scale(1.13)"' in home)
+    check('robot arm enlarged front left', 'transform="translate(-10,-38) scale(1.05)"' in home)
     check('light windows saturated', '[data-theme=light] .sc-win-g{fill:#f59e0b;opacity:.96}' in css
           and '[data-theme=light] .sc-win-c{fill:#06b6d4;opacity:.96}' in css
           and '[data-theme=light] .sc-win-v{fill:#8b5cf6;opacity:.96}' in css)
@@ -285,6 +285,50 @@ def main():
           and 'Punom holds no direct link' not in alltext)
     check('pages cache documented', 'about 10 minutes' in read('README.md')
           and 'about 10 minutes' in read('TEST-REPORT.md'))
+
+    # v0.2.4 fix cycle 4
+    check('wordmark subtitle single line markup no inline block',
+          'style="display:block;white-space:nowrap">RESEARCH' not in alltext
+          and '<span class="logo-sub"><span>RESEARCH AND DEVELOPMENT</span>' in home
+          and 'logo-ventures">VENTURES</span>' in home)
+    check('wordmark lockup widened nowrap css',
+          '.logo{min-width:344px}' in css
+          and '.logo-sub{display:block;font-size:9px;letter-spacing:.09em;line-height:1.3;white-space:nowrap' in css)
+    check('grad compressed stops gold from 62 dark',
+          '#22d3ee 0,#8b5cf6 35%,#f5c542 62%,#ffd970 100%' in css)
+    check('grad compressed stops gold from 62 light',
+          '#0891b2 0,#7c3aed 35%,#f59e0b 62%,#facc15 100%' in css)
+    pv_pages = [f for f in FILES if 'page-visual' in read(f)]
+    check('subpage visuals enriched depth layer', len(pv_pages) >= 8 and all(
+          'pv-depth' in read(f) and 'pv-city' in read(f) for f in pv_pages), str(pv_pages))
+    check('pv motif thinner saturated gold ring',
+          '.pv-motif{stroke-width:4.5}' in css
+          and '[data-theme=light] .pv-motif .g{stroke:#f59e0b}' in css)
+    check('partner secondary gold filled explore outline kept',
+          '<a class="btn btn-gold" href="contact/"><span class="play-ic"' in home
+          and 'btn btn-outline" href="research/">Explore research' in home
+          and '.btn-outline{background:rgba(245,197,66,.07)' in css)
+    check('light scene deepened tokens',
+          '--scene-sky1:#5b93dd;--scene-sky2:#a78bfa' in css
+          and '[data-theme=light] .scene-frame{background:linear-gradient(140deg,#5b93dd,#a78bfa)}' in css)
+    check('light cards tinted translucent not plain white',
+          '[data-theme=light] .card,[data-theme=light] .pillar{background:linear-gradient(160deg,rgba(255,255,255,.84),rgba(214,228,250,.74))' in css)
+    check('robot arm fully inside panel transform',
+          'transform="translate(-10,-38) scale(1.05)"' in home)
+    check('pillar tints consistent hot subtler',
+          '.pillar{background:linear-gradient(160deg,rgba(124,58,237,.15)' in css
+          and '.pillar.hot{background:linear-gradient(160deg,rgba(124,58,237,.24)' in css)
+    check('section rhythm tightened',
+          'section.block{padding:clamp(34px,4.4vw,58px) 0}' in css
+          and 'footer.site{margin-top:0;padding-top:44px}' in css)
+    check('sticky header opaque glass',
+          '--header-bg:rgba(5,10,30,.93)' in css
+          and '--header-bg:rgba(250,247,240,.95)' in css
+          and 'backdrop-filter:blur(24px) saturate(1.45)' in css)
+    check('footer balanced network three columns plus plan note',
+          '.foot-grid{grid-template-columns:1.3fr .82fr .82fr 1.62fr}' in css
+          and 'ul.network{grid-template-columns:repeat(3,1fr)' in css
+          and 'foot-plan' in home and 'Contact details stay Not stated until real.' in home)
     # Domain switch proof on a temp copy
     with tempfile.TemporaryDirectory() as tmp:
         copy_root = os.path.join(tmp, 'site')
