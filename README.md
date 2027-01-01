@@ -1,6 +1,6 @@
 # Punom Research And Development Ventures website
 
-Version v0.3.4 footer gap fix on the v0.3.3 hi-res image upgrade on the v0.2.0 rebuild. Rebuilt from scratch on 1 January 2027 to match the approved
+Version v0.3.5 footer gap fix 2 on the v0.3.3 hi-res image upgrade on the v0.2.0 rebuild. Rebuilt from scratch on 1 January 2027 to match the approved
 Cinematic Scholar concept after Hriduan judged the v0.1.0 live site a mismatch.
 Push plus GitHub Pages verification for this rebuild update were authorised in the
 rebuild dispatch. Custom domain connection stays skipped until Hriduan is ready.

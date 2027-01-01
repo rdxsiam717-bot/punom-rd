@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.3.5 footer gap fix 2 — 2 January 2027
+
+Browser pass found Explore ending about 190px early while Omor Network
+drove footer height. Network moves to three subcolumns in a widened
+column. Thirteen entries sit over about five rows. Explore plus Company
+gain short descriptor lines with honest extra links. Focus areas fill
+Explore. Principles fill Company. Brand gains a planning status mini
+list. Column ends target within 24px on desktop. Mobile stacks compact
+with 14px gaps. Network holds two columns on mobile. Light dividers
+plus the version pill gain contrast. Dark muted footer text gains
+contrast. Assets bump to v036. Footer label reads v0.3.5. Push
+authorised. Custom domain stays skipped.
+
 ## v0.3.4 footer gap fix — 2 January 2027
 
 Hriduan reported too much footer gap in desktop view plus mobile. Desktop

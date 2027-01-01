@@ -1,8 +1,7 @@
-# Test report — Punom website v0.3.4 footer gap fix
+# Test report — Punom website v0.3.5 footer gap fix 2
 
 Date: 2 January 2027. Command: `python3 tests/run_tests.py`.
-Result: 1581 passed with 0 failed. Site weight 2,950,114 bytes measured, budget 3050 KB.
-Hi-res images asserted by exact hash plus byte size: hero dark 2048x1152 300870 bytes, hero light 2048x1152 233112 bytes, labs 2288x1088 308664 bytes, prototypes 2288x1088 310292 bytes, publications 2048x1152 236690 bytes, research 2000x1120 242552 bytes, ventures 2048x1152 321656 bytes. No Bangladesh map anywhere. Assets v035 plus v0.3.4 label. Footer gap assertions cover widths 320 plus 375 plus 768 plus 1024 plus 1440 plus 1920 plus 2560 through breakpoint rules at 380 plus 640 plus 1020 plus 2000. Desktop padding 28px top with 18px bottom. Mobile padding 24px top with 16px bottom. Grid gaps plus heading margins plus network rows plus bottom bar spacing all assert exact values. Tap targets stay 44px.
+Result: 1661 passed with 0 failed. Site weight 2,960,237 bytes measured. Assets v036 plus v0.3.5 label. Footer geometry assertions cover three network subcolumns on desktop, widened network column, descriptor lines, focus mini links, brand status mini list, mobile 14px gaps with two network columns, light divider plus pill contrast, dark muted contrast. Column ends target within 24px on desktop by geometry estimate. Tap targets stay 44px.
 
 
 Fix cycle 12 asserted: gradient final layer clip order after background-image,

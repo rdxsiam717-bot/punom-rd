@@ -859,3 +859,30 @@ ul.network li{line-height:1.45}
 @media (max-width:640px){footer.site{padding:24px 0 16px}.foot-grid{grid-template-columns:1fr;gap:16px}.foot-grid>div+div{border-top:1px solid var(--border);padding-top:14px}ul.network{grid-template-columns:1fr 1fr;gap:2px 14px}.foot-base{flex-direction:column;align-items:flex-start;margin-top:14px;padding-top:10px;gap:4px}.foot-base nav{gap:0}}
 @media (max-width:380px){ul.network{grid-template-columns:1fr 1fr;font-size:12px}.foot-grid a{font-size:14.5px}}
 @media (min-width:2000px){.foot-grid{gap:18px 28px}footer.site{padding:32px 0 20px}}
+
+/* v0.3.5 footer gap fix 2: balanced column geometry desktop plus mobile.
+   Network runs three subcolumns. Explore plus Company gain descriptor
+   lines with honest extra links. Brand gains a planning status mini list.
+   Column ends target within 24px on desktop. Mobile gaps stay 14px. */
+.foot-grid{grid-template-columns:1.15fr .95fr .95fr 2.1fr;gap:16px 24px;align-items:start}
+.foot-grid>div:nth-child(2),.foot-grid>div:nth-child(3){display:flex;flex-direction:column;align-items:flex-start}
+ul.network{grid-template-columns:repeat(3,1fr);gap:12px 14px;line-height:1.55}
+.foot-plan{display:block}
+.foot-desc{margin-top:8px;max-width:22em}
+.foot-mini-label{margin:12px 0 4px;font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700}
+ul.foot-mini{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+ul.foot-mini a{min-height:44px;font-size:13px;line-height:1.3}
+.foot-status{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:12.5px;line-height:1.65}
+.foot-status b{display:block;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:3px}
+.foot-grid .foot-note{color:#c3cbe6}
+ul.network{color:#d4dbf2}
+.foot-base{color:#a9b2cf}
+[data-theme=light] footer.site{border-top-color:rgba(38,54,110,.34)}
+[data-theme=light] .foot-grid .foot-note{color:#33406b}
+[data-theme=light] ul.network{color:#2c3a63}
+[data-theme=light] .foot-base{color:#33406b;border-top-color:rgba(38,54,110,.34)}
+[data-theme=light] .foot-version{color:#24315c;border-color:rgba(38,54,110,.45);background:rgba(255,255,255,.72);font-weight:600}
+[data-theme=light] .foot-status{border-top-color:rgba(38,54,110,.34)}
+@media (max-width:1020px){.foot-grid{grid-template-columns:1fr 1fr;gap:18px 24px}.foot-grid>div:nth-child(4){grid-column:1/-1}ul.network{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.foot-grid{grid-template-columns:1fr;gap:14px}.foot-grid>div+div{padding-top:14px}.foot-grid>div:nth-child(4){grid-column:auto}ul.network{grid-template-columns:1fr 1fr;gap:6px 14px}.foot-desc,ul.foot-mini,.foot-mini-label,.foot-status{display:none}.foot-grid>div:nth-child(2),.foot-grid>div:nth-child(3){display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-content:start}.foot-grid>div:nth-child(2)>h3,.foot-grid>div:nth-child(3)>h3,.foot-grid>div:nth-child(2)>.foot-note,.foot-grid>div:nth-child(3)>.foot-note{grid-column:1/-1}}
+@media (max-width:380px){ul.network{grid-template-columns:1fr 1fr;gap:6px 12px}}
